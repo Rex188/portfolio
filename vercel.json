@@ -36,6 +36,17 @@
       "dest": "/projects/machine/live/index.html"
     },
     {
+      "src": "/project-detail\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "robin"
+        }
+      ],
+      "dest": "/projects/robin/index.html"
+    },
+    {
       "handle": "filesystem"
     }
   ]
