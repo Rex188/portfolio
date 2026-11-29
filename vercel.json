@@ -33,7 +33,24 @@
           "value": "a-machine-for-misunderstanding"
         }
       ],
-      "dest": "/projects/machine/live/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "/projects/machine/"
+      }
+    },
+    {
+      "src": "/project-detail\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "listener"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/projects/listener/"
+      }
     },
     {
       "src": "/project-detail\\.html",

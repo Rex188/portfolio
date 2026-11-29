@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <script>
-    if (new URLSearchParams(location.search).get('project') === 'a-machine-for-misunderstanding') {
-      location.replace('projects/machine/live/' + location.search + location.hash);
+    {
+      const pages = { 'a-machine-for-misunderstanding': 'projects/machine/', listener: 'projects/listener/' };
+      const page = pages[new URLSearchParams(location.search).get('project')];
+      if (page) location.replace(page + location.hash);
     }
   </script>
   <meta charset="utf-8">
