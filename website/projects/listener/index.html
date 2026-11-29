@@ -1,29 +1,213 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#171916">
-  <title>Listener — Nanjing</title>
-  <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="map.css?v=pin-position-2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listener — Rex Li</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: same wall as Robin and Machine; cards carry the work.
+   IDEA: dark page, light 16:9 cards stacked like exported slides.
+   PICTURE: the patch in three crops, then four places you can switch between original and listener.
+   COLOUR and TYPE: navy page, pale grey cards, near-black ink, red accent. Montserrat.
+   LAYOUT: one 920px column; yellow marks = still to fill. */
+:root{--page:#21253a;--pageink:#eef0f6;--card:#efefef;--ink:#151515;--mute:#666;--line:#d6d6d6;--ph:#e2e2e2;--sig:#d62b1f;--todo:#fff1c7;--todoink:#7a5a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18px;border-bottom:2px solid var(--pageink);display:inline-block;padding-right:clamp(40px,12vw,160px)}
+.lede{margin:22px 0 0;max-width:62ch}
+.video{margin-top:32px;aspect-ratio:16/9;background:#000}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.vnote{margin:10px 0 0;font-size:14px}
+.card{background:var(--card);color:var(--ink);margin-top:32px;aspect-ratio:16/9;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,48px);display:flex;flex-direction:column;font-family:Montserrat,Inter,sans-serif}
+.auto{aspect-ratio:auto}
+.card h2{font:700 clamp(20px,3vw,32px)/1.1 Montserrat,sans-serif;margin:0 0 clamp(12px,2vw,22px)}
+.card p{font-size:clamp(11px,1.45vw,15px);line-height:1.4;font-weight:500}
+.body{flex:1;display:grid;gap:clamp(10px,2vw,24px)}
+.ph{background:var(--ph);border:1px dashed #b9b9b9;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font:500 clamp(10px,1.2vw,13px)/1.3 Inter,sans-serif;padding:6px}
+.todo{background:var(--todo);color:var(--todoink);padding:0 5px;border-radius:2px;font-family:Inter,sans-serif}
+.card .sub{margin:calc(-1 * clamp(6px,1.2vw,14px)) 0 clamp(10px,1.6vw,18px);color:var(--mute)}
+/* motivation */
+.mot{align-content:center}
+.mot p{margin:0 0 12px}
+.card .mot .key{font-weight:700}
+/* patch */
+.fl{display:flex;align-items:flex-start;gap:clamp(6px,1.2vw,14px)}
+.fl .nd{flex:1 1 0;min-width:0}
+.fl .io,.fl .ar{flex:none}
+.io{font:700 clamp(10px,1.2vw,13px) Montserrat;color:var(--mute);padding-top:clamp(70px,16vw,170px)}
+.ar{color:var(--sig);font:700 clamp(13px,1.8vw,20px) Montserrat;padding-top:clamp(66px,15.5vw,164px)}
+.nd{margin:0;display:flex;flex-direction:column;gap:6px}
+.nd .ph,.nd img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#1b1b1b;border-radius:6px}
+.nd .ph{background:var(--ph)}
+.nd h3{margin:2px 0 0;font:700 clamp(12px,1.6vw,17px) Montserrat}
+.card .nd p{margin:0;font-size:clamp(9.5px,1.15vw,12.5px);line-height:1.3;color:var(--mute)}
+.card .dec{margin:0;font-size:clamp(9.5px,1.15vw,12.5px);color:var(--mute);font-weight:500}
+.dec b,.route b{color:var(--ink);font-weight:700}
+.card .route{margin:clamp(12px,2vw,20px) 0 0;font-size:clamp(9.5px,1.15vw,12.5px);color:var(--mute)}
+.card .tag{margin:clamp(12px,2vw,20px) 0 0;font-weight:700}
+.whole{display:block;width:100%;height:auto;border-radius:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1/1;border-radius:6px;overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto!important;border-radius:0!important}
+/* places */
+.pls{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px) clamp(20px,4vw,48px)}
+.pl{display:flex;flex-direction:column;gap:clamp(4px,.8vw,8px)}
+.ps{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:clamp(4px,.8vw,8px)}
+.pl h3{margin:0;font:700 clamp(13px,1.7vw,18px) Montserrat}
+.card .pl p{margin:0;font-size:clamp(10px,1.25vw,13.5px)}
+.pl .k{color:var(--mute);font-weight:500}
+.wvs{display:grid;gap:clamp(8px,1.2vw,12px);margin-top:6px}
+.wv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.pb{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.wv.l .pb{background:var(--sig)}
+.pb span{padding-left:2px}
+.pb.on span{padding-left:0}
+.pb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wl{display:block;font:700 clamp(9.5px,1.1vw,12px) Montserrat;color:var(--mute);margin-bottom:2px}
+.bars{display:flex;align-items:center;gap:1px;height:clamp(30px,4vw,44px);cursor:pointer}
+.bars i{flex:1;background:#c4c4c4;border-radius:1px;min-height:2px}
+.wv.o .bars i.p{background:var(--ink)}
+.wv.l .bars i.p{background:var(--sig)}
+.card .dur,.dur{font:500 clamp(9.5px,1.1vw,12px) Montserrat;color:var(--mute);font-variant-numeric:tabular-nums}
+.card .end{margin:clamp(14px,2.4vw,24px) 0 0;font-weight:700}
+.pur .todo{display:block;padding:14px;line-height:1.6}
+/* appendix */
+.app .gh{display:flex;align-items:center;gap:clamp(10px,1.6vw,16px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(12px,2vw,20px);color:var(--ink);text-decoration:none}
+.app .gh:hover,.app .gh:focus-visible{border-color:var(--ink)}
+.app .gh svg{flex:none;width:clamp(24px,3vw,32px);height:auto}
+.app .gh b{display:block;font:700 clamp(12px,1.6vw,17px) Montserrat}
+.app .gh span{display:block;font:500 clamp(10px,1.25vw,13.5px) Montserrat;color:var(--mute);overflow-wrap:anywhere}
+.app .gh .go{margin-left:auto;color:var(--sig);font:700 clamp(14px,2vw,22px) Montserrat}
+@media(max-width:640px){
+ .card{aspect-ratio:auto}
+ .pls{grid-template-columns:minmax(0,1fr)}
+ .fl{flex-direction:column;align-items:stretch}.fl .nd{flex:none}.io,.ar{padding:0!important;align-self:center}.ar{transform:rotate(90deg)}
+ .card p{font-size:13px}
+}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{background:#fff;color:#111}
+ .wrap{padding:0;max-width:none}
+ h1{border-color:#111}.lede{color:#111}
+ .card{break-inside:avoid;break-before:page;margin-top:0;height:186mm;aspect-ratio:auto;border:1px solid #ddd}
+ .video{height:120mm;aspect-ratio:auto}
+}
+</style>
 </head>
 <body>
-  <div id="map" aria-label="Map of recording locations in Nanjing"></div>
-  <header>
-    <span>Listener <span class="city" id="city">/ Nanjing</span></span>
-    <nav aria-label="Page options"><button id="language">中文</button><a href="../../project-detail.html?project=listener" id="backProject">← Project</a></nav>
-  </header>
-  <h1 class="sr-only">Listener recording locations</h1>
-  <div id="mapStatus" role="status" aria-live="polite">Loading map…</div>
-  <nav class="fallback" id="fallback" aria-label="Recording locations" hidden>
-    <a href="new-city/">New City Plaza / 新城市广场</a>
-    <a href="yihe/">Yihe Road / 颐和路</a>
-    <a href="deji/">Deji Plaza / 德基广场</a>
-    <a href="jiuhua/">Jiuhua Hill / 九华山</a>
-  </nav>
-  <noscript><nav class="fallback"><a href="new-city/">新城市广场</a><a href="yihe/">颐和路</a><a href="deji/">德基广场</a><a href="jiuhua/">九华山</a></nav></noscript>
-  <script src="vendor/maplibre-gl.js"></script>
-  <script src="map.js?v=four-places-2"></script>
+<div class="wrap">
+
+<h1>Listener</h1>
+<p class="lede">A listening patch in VCV Rack, carried around Nanjing. It asks what a place leaves behind after we listen.</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-FUfgtDBDH4?rel=0" title="Listener — video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+<!-- Motivation -->
+<div class="card">
+ <h2>Motivation</h2>
+ <div class="body mot">
+  <div>
+   <p>I first watched <i>All About Lily Chou-Chou</i> at one in the morning.</p>
+   <p><i>Clair de Lune</i> kept coming back, like a color I couldn't name.</p>
+   <p>I used to think listening was receiving. But the music stayed with me after the film ended.</p>
+   <p class="key">Listening is not reception. It is how the outside becomes part of you.</p>
+   <p>If you are a good listener, you must have heard something that others didn't.</p>
+   <p class="key">What if I can make this process audible? What if I can create a listener?</p>
+  </div>
+ </div>
+</div>
+
+<!-- Patch design: function 1/2 -->
+<div class="card auto">
+ <h2>Patch design</h2>
+ <p class="sub">How the listener listens.</p>
+ <div class="fl">
+  <span class="io">Mic</span>
+  <span class="ar">→</span>
+  <figure class="nd"><img src="img/01_detect.jpg" alt="Follow and Cmp modules: envelope followers and thresholds" width="900" height="900"><h3>Detect</h3><p>Thresholds decide what counts as an event.</p><p class="dec">My decision: <b>thresholds</b></p></figure>
+  <span class="ar">→</span>
+  <figure class="nd"><img src="img/02_keep.jpg" alt="Memory and Brainwash modules" width="900" height="900"><h3>Keep</h3><p>Each event is recorded as a short loop.</p><p class="dec">My decision: <b>how long it remembers</b></p></figure>
+  <span class="ar">→</span>
+ </div>
+</div>
+
+<!-- Patch design: function 2/2 -->
+<div class="card auto">
+ <h2>Patch design</h2>
+ <div class="fl">
+  <span class="ar">→</span>
+  <figure class="nd"><img src="img/03_slow.jpg" alt="Ruminate read heads with speed knobs" width="900" height="900"><h3>Slow down</h3><p>Memory is read back 500 times slower.</p></figure>
+  <span class="ar">→</span>
+  <figure class="nd"><div class="duo"><img src="img/04a_clouds.jpg" alt="Clouds texture synthesizer" width="700" height="700"><img src="img/04b_plateau.jpg" alt="Surge XT Delay and Plateau reverb" width="700" height="700"></div><h3>Answer</h3><p>The slow memory reshapes the sound.</p><p class="dec">My decision: <b>when it answers</b></p></figure>
+  <span class="ar">→</span>
+  <span class="io">Out</span>
+ </div>
+ <p class="route">My decision: <b>routing</b>, every connection between these steps.</p>
+ <p class="tag">The modules are tools. The decisions are mine.</p>
+</div>
+
+<!-- Patch design: the patch -->
+<div class="card auto">
+ <h2>The patch</h2>
+ <img class="whole" src="img/05_whole.jpg" alt="The whole Listener patch in VCV Rack">
+ <p class="sub" style="margin:10px 0 0">249 modules.</p>
+</div>
+
+<!-- Soundmap -->
+<div class="card auto">
+ <h2>Soundmap</h2>
+ <p class="sub">Two places in Nanjing, the city I've lived in for 17 years. Switch between the original and what the listener kept.</p>
+ <div class="body pls">
+  <div class="pl">
+   <img class="ps" src="img/yihe.jpg" alt="Yihe Road: yellow wall, plane trees, a taxi passing" width="1200" height="676">
+   <h3>Yihe Road</h3>
+   <p><span class="k">I remembered</span> laughter and camera shutters.</p>
+   <p><span class="k">The listener kept</span> the cars.</p>
+   <div class="wvs"><div class="wv o" data-src="audio/yihe_original.mp3" data-pk="yihe_original"><button class="pb" aria-label="Play original"><span>▶</span></button><div class="wb"><span class="wl">Original</span><div class="bars"></div></div><span class="dur">0:20</span></div><div class="wv l" data-src="audio/yihe_listener.mp3" data-pk="yihe_listener"><button class="pb" aria-label="Play listener"><span>▶</span></button><div class="wb"><span class="wl">Listener</span><div class="bars"></div></div><span class="dur">0:20</span></div></div>
+  </div>
+  <div class="pl">
+   <img class="ps" src="img/deji.jpg" alt="Deji Plaza: striped walls, people passing through" width="1200" height="676">
+   <h3>Deji Plaza</h3>
+   <p><span class="k">I remembered</span> noise from every direction.</p>
+   <p><span class="k">The listener kept</span> a few seconds of piano.</p>
+   <div class="wvs"><div class="wv o" data-src="audio/deji_original.mp3" data-pk="deji_original"><button class="pb" aria-label="Play original"><span>▶</span></button><div class="wb"><span class="wl">Original</span><div class="bars"></div></div><span class="dur">0:20</span></div><div class="wv l" data-src="audio/deji_listener.mp3" data-pk="deji_listener"><button class="pb" aria-label="Play listener"><span>▶</span></button><div class="wb"><span class="wl">Listener</span><div class="bars"></div></div><span class="dur">0:20</span></div></div>
+  </div>
+ </div>
+ <p class="end">It kept the sound. I kept the memory.</p>
+</div>
+
+<!-- Appendix -->
+<div class="card auto app">
+ <h2>Appendix</h2>
+ <a class="gh" href="https://github.com/Rex188/Listener" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div><b>Source code on GitHub</b><span>github.com/Rex188/Listener</span></div><span class="go">→</span></a>
+</div>
+
+</div>
+<script>
+{
+const PK={"yihe_original": [0.053, 0.158, 0.217, 0.299, 0.337, 0.345, 0.275, 0.328, 0.313, 0.329, 0.275, 0.252, 0.276, 0.297, 0.331, 0.268, 0.277, 0.3, 0.295, 0.313, 0.335, 0.283, 0.324, 0.311, 0.319, 0.33, 0.392, 0.302, 0.284, 0.364, 0.311, 0.361, 0.366, 0.355, 0.356, 0.296, 0.337, 0.463, 0.523, 0.423, 0.36, 0.354, 0.428, 0.376, 0.457, 0.488, 0.471, 0.516, 0.487, 0.54, 0.587, 0.642, 0.65, 0.759, 0.56, 0.389, 0.333, 0.305, 0.377, 0.418, 0.39, 0.427, 0.46, 0.569, 0.431, 0.561, 0.375, 0.346, 0.312, 0.326, 0.385, 0.426, 0.407, 0.441, 0.489, 0.407, 0.468, 0.447, 0.445, 0.446, 0.405, 0.385, 0.377, 0.311, 0.358, 0.341, 0.364, 0.255, 0.347, 0.313, 0.409, 0.246, 0.31, 0.227, 0.136, 0.102, 0.076, 0.063, 0.064, 0.064, 0.059, 0.066, 0.07, 0.067, 0.061, 0.057, 0.056, 0.054, 0.055, 0.05, 0.053, 0.045, 0.046, 0.052, 0.05, 0.035, 0.029, 0.02, 0.013, 0.004], "yihe_listener": [0.006, 0.018, 0.023, 0.022, 0.022, 0.015, 0.096, 0.233, 0.657, 1.0, 0.797, 0.621, 0.296, 0.247, 0.187, 0.111, 0.154, 0.156, 0.14, 0.118, 0.351, 0.339, 0.278, 0.202, 0.136, 0.205, 0.093, 0.165, 0.15, 0.15, 0.074, 0.074, 0.333, 0.446, 0.556, 0.514, 0.467, 0.644, 0.655, 0.565, 0.453, 0.454, 0.381, 0.448, 0.392, 0.385, 0.316, 0.306, 0.429, 0.557, 0.63, 0.519, 0.462, 0.352, 0.361, 0.356, 0.387, 0.328, 0.369, 0.449, 0.412, 0.349, 0.382, 0.36, 0.331, 0.379, 0.381, 0.328, 0.348, 0.346, 0.337, 0.418, 0.383, 0.34, 0.401, 0.424, 0.396, 0.386, 0.36, 0.38, 0.379, 0.425, 0.398, 0.428, 0.438, 0.42, 0.465, 0.529, 0.537, 0.361, 0.465, 0.313, 0.365, 0.381, 0.274, 0.314, 0.364, 0.279, 0.296, 0.329, 0.288, 0.313, 0.322, 0.343, 0.366, 0.403, 0.389, 0.31, 0.371, 0.368, 0.365, 0.346, 0.325, 0.36, 0.324, 0.337, 0.29, 0.25, 0.133, 0.059], "deji_original": [0.027, 0.081, 0.181, 0.275, 0.28, 0.255, 0.199, 0.51, 0.305, 0.225, 0.246, 0.16, 0.199, 0.195, 0.208, 0.278, 0.268, 0.384, 0.368, 0.33, 0.316, 0.22, 0.232, 0.399, 0.311, 0.254, 0.187, 0.291, 0.267, 0.19, 0.157, 0.168, 0.232, 0.191, 0.278, 0.273, 0.298, 0.338, 0.21, 0.296, 0.299, 0.281, 0.588, 0.418, 0.223, 0.22, 0.26, 0.264, 0.211, 0.281, 0.241, 0.251, 0.45, 0.279, 0.332, 0.286, 0.213, 0.376, 0.287, 0.27, 0.269, 0.261, 0.516, 0.287, 0.199, 0.129, 0.271, 0.522, 0.331, 0.279, 0.171, 0.423, 0.55, 0.268, 0.244, 0.366, 0.36, 0.226, 0.351, 0.257, 0.181, 0.24, 0.313, 0.242, 0.311, 0.283, 0.291, 0.242, 0.251, 0.222, 0.232, 0.274, 0.355, 0.218, 0.238, 0.171, 0.203, 0.27, 0.201, 0.206, 0.182, 0.228, 0.372, 0.24, 0.135, 0.222, 0.291, 0.263, 0.195, 0.211, 0.231, 0.181, 0.144, 0.129, 0.123, 0.11, 0.097, 0.056, 0.028, 0.011], "deji_listener": [0.061, 0.113, 0.154, 0.249, 0.245, 0.304, 0.276, 0.312, 0.389, 0.336, 0.283, 0.353, 0.382, 0.278, 0.205, 0.288, 0.714, 0.678, 0.42, 0.409, 0.417, 0.596, 0.615, 0.362, 0.462, 0.357, 0.267, 0.25, 0.236, 0.276, 0.234, 0.261, 0.271, 0.298, 0.328, 0.357, 0.306, 0.343, 0.322, 0.453, 0.461, 0.398, 0.392, 0.57, 0.675, 0.642, 0.593, 0.57, 0.43, 0.323, 0.315, 0.345, 0.4, 0.321, 0.387, 0.402, 0.397, 0.343, 0.307, 0.273, 0.277, 0.332, 0.301, 0.304, 0.292, 0.322, 0.328, 0.367, 0.391, 0.406, 0.381, 0.516, 0.438, 0.382, 0.338, 0.318, 0.361, 0.359, 0.453, 0.483, 0.456, 0.435, 0.36, 0.365, 0.321, 0.29, 0.241, 0.251, 0.236, 0.285, 0.272, 0.322, 0.349, 0.302, 0.25, 0.223, 0.279, 0.28, 0.275, 0.219, 0.176, 0.195, 0.26, 0.263, 0.283, 0.312, 0.321, 0.244, 0.211, 0.202, 0.235, 0.259, 0.255, 0.233, 0.219, 0.26, 0.192, 0.116, 0.064, 0.024]};
+const player=new Audio();let cur=null,raf=0;
+const fmt=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+const rows=[...document.querySelectorAll('.wv')];
+rows.forEach(r=>{const p=PK[r.dataset.pk]||[];r.querySelector('.bars').innerHTML=p.map(v=>'<i style="height:'+Math.max(4,Math.pow(v,.7)*100).toFixed(1)+'%"></i>').join('')});
+const paint=()=>{rows.forEach(r=>{const bars=r.querySelectorAll('.bars i');const on=r===cur&&player.duration;const k=on?Math.floor(player.currentTime/player.duration*bars.length):-1;
+ bars.forEach((b,i)=>b.classList.toggle('p',i<=k&&k>=0));r.querySelector('.dur').textContent=on?fmt(player.currentTime):'0:20'})};
+const loop=()=>{paint();if(!player.paused)raf=requestAnimationFrame(loop)};
+const icons=()=>rows.forEach(r=>{const b=r.querySelector('.pb');const on=r===cur&&!player.paused;b.classList.toggle('on',on);b.querySelector('span').textContent=on?'❚❚':'▶'});
+const start=(r,at)=>{
+ const same=cur&&cur.parentElement===r.parentElement;const t=at!=null?at:(same?player.currentTime:0);
+ if(cur!==r){player.src=r.dataset.src;cur=r}
+ const go=()=>{try{player.currentTime=Math.min(t,(player.duration||20)-.05)}catch(e){};player.play().catch(()=>{});icons();cancelAnimationFrame(raf);loop()};
+ if(player.readyState>=1)go();else player.addEventListener('loadedmetadata',go,{once:true});
+};
+rows.forEach(r=>{
+ r.querySelector('.pb').addEventListener('click',()=>{if(cur===r&&!player.paused){player.pause();icons();return}start(r,cur===r?player.currentTime:null)});
+ r.querySelector('.bars').addEventListener('click',e=>{const rc=e.currentTarget.getBoundingClientRect();start(r,(e.clientX-rc.left)/rc.width*20)});
+});
+player.addEventListener('ended',()=>{cur=null;icons();paint()});
+paint();
+}
+</script>
 </body>
 </html>

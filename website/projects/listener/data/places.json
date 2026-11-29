@@ -5,7 +5,7 @@
       "en": "New City Plaza",
       "zh": "新城市广场"
     },
-    "href": "new-city/",
+    "href": "../new-city/",
     "coordinates": {
       "lng": 118.73592,
       "lat": 32.0581
@@ -19,7 +19,7 @@
       "en": "Yihe Road",
       "zh": "颐和路"
     },
-    "href": "yihe/",
+    "href": "../yihe/",
     "coordinates": {
       "lng": 118.7595,
       "lat": 32.0637
@@ -33,7 +33,7 @@
       "en": "Deji Plaza",
       "zh": "德基广场"
     },
-    "href": "deji/",
+    "href": "../deji/",
     "coordinates": {
       "lng": 118.77996,
       "lat": 32.04702
@@ -47,7 +47,7 @@
       "en": "Jiuhua Hill",
       "zh": "九华山"
     },
-    "href": "jiuhua/",
+    "href": "../jiuhua/",
     "coordinates": {
       "lng": 118.80166666666666,
       "lat": 32.06155

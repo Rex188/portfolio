@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <title>Listener — Nanjing</title>
+  <link rel="stylesheet" href="../vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="../map.css?v=pin-position-2">
+</head>
+<body>
+  <div id="map" aria-label="Map of recording locations in Nanjing"></div>
+  <header>
+    <span>Listener <span class="city" id="city">/ Nanjing</span></span>
+    <nav aria-label="Page options"><button id="language">中文</button><a href="../../../project-detail.html?project=listener" id="backProject">← Project</a></nav>
+  </header>
+  <h1 class="sr-only">Listener recording locations</h1>
+  <div id="mapStatus" role="status" aria-live="polite">Loading map…</div>
+  <nav class="fallback" id="fallback" aria-label="Recording locations" hidden>
+    <a href="../new-city/">New City Plaza / 新城市广场</a>
+    <a href="../yihe/">Yihe Road / 颐和路</a>
+    <a href="../deji/">Deji Plaza / 德基广场</a>
+    <a href="../jiuhua/">Jiuhua Hill / 九华山</a>
+  </nav>
+  <noscript><nav class="fallback"><a href="../new-city/">新城市广场</a><a href="../yihe/">颐和路</a><a href="../deji/">德基广场</a><a href="../jiuhua/">九华山</a></nav></noscript>
+  <script src="../vendor/maplibre-gl.js"></script>
+  <script src="../map.js?v=map-subdir-1"></script>
+</body>
+</html>

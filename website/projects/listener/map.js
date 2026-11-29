@@ -34,11 +34,11 @@
   async function init(){
     const timer=setTimeout(showFallback,15000);
     try{
-      const response=await fetch('data/places.json');
+      const response=await fetch('../data/places.json');
       if(!response.ok)throw new Error('Place data unavailable');
       places=await response.json();
       if(!window.maplibregl)throw new Error('Map library unavailable');
-      map=new maplibregl.Map({container:'map',style:'data/map-style.json',center:[118.772,32.058],zoom:12.5,attributionControl:false,dragRotate:false,pitchWithRotate:false});
+      map=new maplibregl.Map({container:'map',style:'../data/map-style.json',center:[118.772,32.058],zoom:12.5,attributionControl:false,dragRotate:false,pitchWithRotate:false});
       map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
       map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
       places.forEach(place=>{

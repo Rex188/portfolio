@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Machine for Misunderstanding — Rex Li</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: same wall as before; cards carry the work, mostly as diagrams.
+   IDEA: dark page, light 16:9 cards stacked like exported slides.
+   PICTURE: a live 3D model of the installation running one round.
+   COLOUR and TYPE: navy page, pale grey cards, near-black ink, red accent, blue for the sender / model. Montserrat, EB Garamond for dialogue.
+   LAYOUT: one 920px column; yellow marks = still to fill. */
+:root{--page:#21253a;--pageink:#eef0f6;--pagemute:#a9aec4;--card:#efefef;--ink:#151515;--mute:#666;--line:#d6d6d6;--ph:#e2e2e2;--sig:#d62b1f;--blue:#2f5d9e;--todo:#fff1c7;--todoink:#7a5a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18px;border-bottom:2px solid var(--pageink);display:inline-block;padding-right:clamp(40px,12vw,160px);text-wrap:balance}
+.lede{margin:22px 0 0;max-width:62ch}
+.video{margin-top:32px;aspect-ratio:16/9;background:#000}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.card{background:var(--card);color:var(--ink);margin-top:32px;aspect-ratio:16/9;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,48px);display:flex;flex-direction:column;font-family:Montserrat,Inter,sans-serif}
+.card h2{font:700 clamp(20px,3vw,32px)/1.1 Montserrat,sans-serif;margin:0 0 clamp(12px,2vw,22px)}
+.card p,.card li{font-size:clamp(11px,1.45vw,15px);line-height:1.4;font-weight:500}
+.body{flex:1;display:grid;gap:clamp(10px,2vw,24px)}
+.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.ph{background:var(--ph);border:1px dashed #b9b9b9;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font:500 clamp(10px,1.2vw,13px)/1.3 Inter,sans-serif;padding:6px}
+.todo{background:var(--todo);color:var(--todoink);padding:0 5px;border-radius:2px;font-family:Inter,sans-serif}
+.small{font-size:clamp(9.5px,1.15vw,12.5px)!important;color:var(--mute);margin:0}
+/* motivation */
+.mot{align-content:center}
+.mot p{margin:0 0 12px}
+.card .mot .key{font-weight:700}
+.mot ol{margin:0 0 8px;padding-left:1.4em}
+.mot li{margin:0}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips span{font:700 clamp(9px,1.1vw,12px) Montserrat;border:1px solid var(--ink);padding:2px 7px;border-radius:10px;background:#fff}
+.chips .off{border-color:#c4c4c4;color:#b0b0b0;background:transparent;text-decoration:line-through}
+.chips .vad{border-color:var(--sig);color:var(--sig)}
+/* installation */
+.inst{align-content:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2vw,20px)}
+.steps li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:baseline}
+.steps .n{font:700 clamp(18px,2.6vw,28px) Montserrat;color:var(--sig)}
+.card .steps .t{font-size:clamp(13px,1.9vw,20px);line-height:1.35;font-weight:500}
+.full{padding:0;background:#0c0f14}
+.stage{display:block;width:100%;height:100%;flex:1;border:0}
+/* patch */
+.auto{aspect-ratio:auto}
+.pd{display:grid;gap:clamp(16px,2.6vw,28px);align-content:start}
+.pd figure{margin:0}
+.pd h3{font:700 clamp(12px,1.7vw,18px)/1.15 Montserrat;margin:0 0 8px}
+.pd h3 i{font-style:normal;color:var(--sig);margin-right:.3em}
+.pd img{display:block;width:100%;height:auto;border-radius:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(8px,1.4vw,14px);align-items:end}
+.pd figcaption{margin-top:8px;font-size:clamp(9.5px,1.15vw,12.5px);line-height:1.35;color:var(--mute);font-weight:500}
+/* listen */
+.ex{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(8px,1.6vw,18px);align-items:center;background:#fff;border:1px solid var(--line);padding:clamp(8px,1.6vw,16px)}
+.card .ex .q{font:400 clamp(13px,1.8vw,19px)/1.3 'EB Garamond',Georgia,serif;margin:0}
+.ex .ph{min-height:44px}
+.ex audio{width:100%;height:44px}
+.listen{display:grid;gap:clamp(8px,1.4vw,12px);margin-top:clamp(14px,2.4vw,24px)}
+/* blind test */
+.bt2{align-content:center;gap:clamp(12px,2vw,20px)}
+.card .bt2 .lead{font-weight:700;margin:0}
+.big6{color:var(--sig)}
+.lg2{display:flex;flex-wrap:wrap;gap:6px 22px}
+.card .lg2 span{font-size:clamp(11px,1.4vw,15px);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.lg2 i{display:inline-block;width:16px;height:12px;border-radius:0 3px 3px 0}
+i.m{background:var(--blue)}i.s{background:var(--sig)}
+.grs{display:grid;gap:clamp(14px,2.4vw,26px)}
+.gr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:12px;align-items:center}
+.gr>div{display:grid;gap:clamp(4px,.6vw,6px)}
+.card .gr span{font-size:clamp(10.5px,1.3vw,14px);font-weight:500;color:var(--mute)}
+.card .gr p{margin:0;line-height:0}
+.gr i{display:block;height:clamp(14px,2.2vw,24px);border-radius:0 4px 4px 0}
+/* dialogue */
+.card .sub{margin:calc(-1 * clamp(6px,1.2vw,14px)) 0 clamp(10px,1.6vw,18px);color:var(--mute)}
+.ims{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
+.im{background:#fff;border-radius:12px;padding:clamp(8px,1.4vw,14px);display:flex;flex-direction:column;gap:clamp(4px,.8vw,8px)}
+.card .im .rd{font-size:clamp(9.5px,1.15vw,12px);color:var(--mute);font-weight:500}
+.ma,.mb{display:flex;flex-direction:column;max-width:82%}
+.ma{align-self:flex-start;align-items:flex-start}
+.mb{align-self:flex-end;align-items:flex-end}
+.im small{font:700 clamp(8.5px,1vw,11px) Montserrat;color:var(--mute);margin:0 8px 2px}
+.card .im p{margin:0;padding:clamp(5px,.9vw,9px) clamp(9px,1.3vw,13px);border-radius:16px;font-size:clamp(10px,1.25vw,13.5px);line-height:1.3}
+.ma p{background:#e5e5ea;color:#111;border-bottom-left-radius:4px}
+.mb p{background:var(--sig);color:#fff;border-bottom-right-radius:4px}
+.pur .todo{display:block;padding:14px;line-height:1.6}
+/* appendix */
+.app .gh{display:flex;align-items:center;gap:clamp(10px,1.6vw,16px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(12px,2vw,20px);color:var(--ink);text-decoration:none}
+.app .gh:hover,.app .gh:focus-visible{border-color:var(--ink)}
+.app .gh svg{flex:none;width:clamp(24px,3vw,32px);height:auto}
+.app .gh b{display:block;font:700 clamp(12px,1.6vw,17px) Montserrat}
+.app .gh span{display:block;font:500 clamp(10px,1.25vw,13.5px) Montserrat;color:var(--mute);overflow-wrap:anywhere}
+.app .gh .go{margin-left:auto;color:var(--sig);font:700 clamp(14px,2vw,22px) Montserrat}
+@media(max-width:640px){
+ .card{aspect-ratio:auto}
+ .full{aspect-ratio:3/4!important}
+ .inst,.pair,.ex,.ims{grid-template-columns:minmax(0,1fr)}
+ .arr{transform:rotate(90deg);justify-self:start}
+ .card p,.card li{font-size:13px}
+}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{background:#fff;color:#111}
+ .wrap{padding:0;max-width:none}
+ h1{border-color:#111}.lede{color:#111}
+ .card{break-inside:avoid;break-before:page;margin-top:0;height:186mm;aspect-ratio:auto;border:1px solid #ddd}
+ .video{height:120mm;aspect-ratio:auto}
+ .pp{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>A Machine for Misunderstanding</h1>
+<p class="lede">An interactive sonification installation using a LoRA fine-tuned language model and VCV Rack. It interrogates how modern social media distorts meaning between people.</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ctAal_Ea91U?start=51&amp;end=96&amp;rel=0" title="A Machine for Misunderstanding — video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+<!-- Motivation -->
+<div class="card">
+ <h2>Motivation</h2>
+ <div class="body mot">
+  <div>
+   <p>A few facts you have to admit:</p>
+   <ol>
+    <li>Most communication happens online.</li>
+    <li>Online conversation carries fewer cues.</li>
+    <li>The medium is the message.</li>
+   </ol>
+   <p>Under these conditions, information that's already diluted gets distorted again by the medium.</p>
+   <p class="key">Thus, we often feel the conversation is happening,<br>but the understanding isn't.</p>
+   <p>(like my last relationship)</p>
+   <p>I let music be that "medium of communication."<br>People talk through it, with information abstracted to the extreme,</p>
+   <p class="key">to amplify this misunderstanding.</p>
+  </div>
+ </div>
+</div>
+
+<!-- Installation design -->
+<div class="card">
+ <h2>Installation design</h2>
+ <div class="body inst">
+  <ol class="steps">
+   <li><span class="n">1</span><span class="t">A types a sentence and rates its VAD (Valence, Arousal, Dominance).</span></li>
+   <li><span class="n">2</span><span class="t">A machine turns it into music. B, who can't see A, hears only the music and rates its VAD.</span></li>
+   <li><span class="n">3</span><span class="t">Both ratings are revealed to show how far apart they are. Roles swap, and the conversation goes on for several rounds.</span></li>
+  </ol>
+ </div>
+</div>
+
+<!-- 3D model -->
+<div class="card full">
+ <iframe class="stage" src="installation.html" title="3D model of one round of the installation" loading="lazy"></iframe>
+</div>
+
+<!-- Patch design -->
+<div class="card auto">
+ <h2>Patch design</h2>
+ <div class="body pd">
+  <figure>
+   <h3><i>1</i>LLM reads emotion</h3>
+   <img src="img/01_input.jpg" alt="Terminal: two sentences typed in, the model answers with V, A and D values" width="1600" height="269">
+   <figcaption>Qwen2.5-1.5B, LoRA fine-tuned on ~30k texts. Outputs V, A, D, each 0–1.</figcaption>
+  </figure>
+  <figure>
+   <h3><i>2</i>Python maps emotion to sound</h3>
+   <div class="pair">
+    <img src="img/02_mapping.jpg" alt="Python: arousal and dominance mapped to frequency, amplitude and envelope voltages" width="1400" height="410">
+    <img src="img/02_cvosccv.jpg" alt="cvOSCcv module receiving eight /param channels on port 7001" width="900" height="800">
+   </div>
+   <figcaption>VAD combined into 8 parameters, sent to VCV via cvOSCcv.</figcaption>
+  </figure>
+ </div>
+</div>
+
+<div class="card auto">
+ <figure class="pd" style="margin:0">
+  <h3><i>3</i>VCV Rack generates music</h3>
+  <img src="img/03_patch.jpg" alt="The whole VCV Rack patch" width="1800" height="1144">
+  <figcaption>The 8 parameters drive timbre, mode, chord, tempo and noise.</figcaption>
+ </figure>
+ <div class="listen">
+<div class="ex">
+   <p class="q">"I am expecting some coffee. I feel so happy to think about that we can have some coffee later"</p>
+   <audio controls preload="metadata" src="audio/a.mp3"></audio>
+  </div>
+  <div class="ex">
+   <p class="q">"I'm very stressed. Feel like a big rock on my heart."</p>
+   <audio controls preload="metadata" src="audio/b.mp3"></audio>
+  </div>
+   </div>
+</div>
+
+<!-- Blind test -->
+<div class="card">
+ <h2>Blind test</h2>
+ <div class="body bt2">
+  <p class="lead">In <b class="big6">6 of 7</b> conversations, the music carried the meaning further away.</p>
+  <div class="lg2"><span><i class="m"></i>After the model</span><span><i class="s"></i>After the music</span></div>
+  <div class="grs"><div class="gr"><span>Conversation 1</span><div><p><i class="m" style="width:46.8%"></i></p><p><i class="s" style="width:94.0%"></i></p></div></div><div class="gr"><span>Conversation 2</span><div><p><i class="m" style="width:54.0%"></i></p><p><i class="s" style="width:77.8%"></i></p></div></div><div class="gr"><span>Conversation 3</span><div><p><i class="m" style="width:48.2%"></i></p><p><i class="s" style="width:66.2%"></i></p></div></div></div>
+ </div>
+</div>
+
+<!-- Conversations -->
+<div class="card">
+ <h2>Conversations</h2>
+ <p class="sub">Neither side saw these words until the reveal.</p>
+ <div class="body ims">
+   <div class="im"><span class="rd">Round 1</span>
+    <div class="ma"><small>A</small><p>I am expecting some coffee. I feel so happy to think about that we can have some coffee later</p></div>
+    <div class="mb"><small>B</small><p>I feel you are under much stress.</p></div>
+   </div>
+   <div class="im"><span class="rd">Round 2</span>
+    <div class="ma"><small>A</small><p>Make it soft and happier. Life is beautiful with a cup of coffee in hand.</p></div>
+    <div class="mb"><small>B</small><p>didnt change too much. Maybe she is frightened by this audio? I dont know but this sounds scary?</p></div>
+   </div>
+   <div class="im"><span class="rd">Round 3</span>
+    <div class="ma"><small>A</small><p>dont't be sad and scared! I'm talking about coffee, which is very good and happy.</p></div>
+    <div class="mb"><small>B</small><p>I feel you are calming down and thinking .</p></div>
+   </div>
+   <div class="im"><span class="rd">Round 4</span>
+    <div class="ma"><small>A</small><p>Add more beat and make it cheerful, happier.</p></div>
+    <div class="mb"><small>B</small><p>Oh things are getting better!!!! Finally. I think she realized what I am talking about.</p></div>
+   </div>
+ </div>
+</div>
+
+
+<!-- Appendix -->
+<div class="card auto app">
+ <h2>Appendix</h2>
+ <a class="gh" href="https://github.com/Rex188/Machine-for-Misunderstanding" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div><b>Source code on GitHub</b><span>github.com/Rex188/Machine-for-Misunderstanding</span></div><span class="go">→</span></a>
+</div>
+
+</div>
+
+
+
+</body>
+</html>
