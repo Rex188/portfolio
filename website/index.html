@@ -1,473 +1,910 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff">
-  <title>Rex Li — Music, Technology, Research</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #111;
-      --paper: #fff;
-      --muted: #686868;
-      --line: #d7d7d7;
-      --soft: #f0f0ef;
-      --accent: #111;
-      --burgundy: #ad5267;
-      --page-pad: max(14.2857vw, calc(50vw - 720px));
-      --brand-row-height: 94px;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      scroll-behavior: smooth;
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; }
-    button, input { font: inherit; }
-    a { color: inherit; }
-    .site-header { position: sticky; top: calc(-1 * var(--brand-row-height)); z-index: 20; background: var(--paper); }
-    .brand-row { height: 94px; min-height: 94px; overflow: hidden; padding: 16px var(--page-pad) 10px; display: flex; align-items: center; justify-content: space-between; opacity: 1; transition: height .32s ease, min-height .32s ease, padding .32s ease, opacity .22s ease, visibility .32s; }
-    .brand { display: inline-block; text-decoration: none; font-weight: 800; font-size: clamp(42px, 6vw, 72px); line-height: .85; letter-spacing: -.085em; }
-    .nav-row { min-height: 58px; padding: 0 var(--page-pad); display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); border-bottom: 1px solid var(--line); }
-    .nav-trigger { min-height: 58px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: transparent; cursor: pointer; font-size: clamp(16px, 1.5vw, 21px); font-weight: 700; letter-spacing: -.045em; }
-    .nav-trigger:hover, .nav-trigger[aria-expanded="true"] { border-bottom-color: var(--ink); }
-    .nav-trigger:focus-visible, .search-toggle:focus-visible, .close-search:focus-visible, .year-trigger:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .search-wrap { width: 40px; height: 58px; flex: 0 0 40px; margin-left: auto; position: relative; display: flex; align-items: center; justify-content: flex-end; border: 0; }
-    .search-toggle { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
-    .search-icon { width: 22px; height: 22px; flex: 0 0 auto; }
-    #siteSearch { display: none; width: 100%; min-width: 0; padding: 11px 6px 10px 10px; border: 0; outline: 0; background: transparent; font-size: 14px; }
-    .search-wrap.is-open { position: absolute; top: calc(100% + 12px); right: var(--page-pad); z-index: 11; width: min(440px, calc(100vw - var(--page-pad) - var(--page-pad))); height: auto; padding: 8px 12px; justify-content: flex-start; border: 1px solid var(--line); background: #fff; box-shadow: 0 14px 26px #00000014; }
-    .search-wrap.is-open #siteSearch { display: block; }
-    #siteSearch::placeholder { color: #777; }
-    .clear-search { border: 0; padding: 5px 0 5px 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 18px; }
-    .search-results { position: absolute; top: calc(100% + 1px); right: 0; z-index: 10; width: min(440px, calc(100vw - var(--page-pad) - var(--page-pad))); padding: 18px; border: 1px solid var(--line); background: #fff; box-shadow: 0 14px 26px #00000014; }
-    .search-results[hidden] { display: none; }
-    .search-caption { margin: 0 0 10px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .search-result { display: block; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; }
-    .search-result strong { display: block; font-size: 18px; letter-spacing: -.035em; }
-    .search-result span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.45; }
-    .search-empty { color: var(--muted); font-size: 13px; }
-    .mega-panel { position: absolute; top: 100%; left: 0; right: 0; z-index: 8; padding: 28px var(--page-pad) 34px; background: #fff; box-shadow: 0 22px 32px #0000001a; }
-    .mega-panel[hidden] { display: none; }
-    .mega-inner { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 1.3fr); gap: clamp(30px, 8vw, 120px); max-width: 1440px; margin: 0 auto; }
-    .mega-inner[hidden] { display: none; }
-    #panel-projects { grid-template-columns: 1fr; }
-    #panel-researches, #panel-gallery { grid-template-columns: 1fr; }
-    #panel-researches .menu-links, #panel-gallery .menu-links { column-gap: clamp(12px, 2.5vw, 32px); }
-    .nav-anchor { display: flex; align-items: center; text-decoration: none; }
-    .menu-kicker { margin: 0 0 20px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .menu-intro { max-width: 300px; margin: 0; font-size: clamp(21px, 2.4vw, 32px); line-height: 1.08; letter-spacing: -.065em; }
-    .menu-intro em { font-weight: 700; }
-    .year-list { border-top: 1px solid var(--line); }
-    .year-group { border-bottom: 1px solid var(--line); }
-    .year-trigger { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-size: clamp(19px, 2.1vw, 27px); font-weight: 700; letter-spacing: -.06em; }
-    .year-trigger span:last-child { font-size: 18px; font-weight: 400; transition: transform .2s; }
-    .year-trigger[aria-expanded="true"] span:last-child { transform: rotate(45deg); }
-    .year-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 3px 0 20px; }
-    .year-content[hidden] { display: none; }
-    .menu-project { min-height: 98px; padding: 12px; border: 1px solid var(--line); text-decoration: none; transition: background .2s, color .2s; }
-    .menu-project:hover { background: var(--ink); color: #fff; }
-    .menu-project strong { display: block; font-size: 20px; font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
-    .year-empty { grid-column: 1 / -1; margin: 4px 0; color: var(--muted); font-size: 13px; }
-    .menu-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--line); }
-    .menu-link { padding: 17px 8px 17px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-    .menu-link:hover strong { color: var(--accent); }
-    .menu-link small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-    .menu-link strong { font-size: clamp(20px, 2.3vw, 29px); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
-    .hero { padding: 0; }
-    .hero-image { display: block; width: 100%; height: clamp(280px, 44vw, 590px); object-fit: cover; object-position: center 60%; }
-    .welcome { padding: 30px var(--page-pad) 28px; }
-    .welcome h1 { margin: 0 0 9px; font-size: clamp(36px, 5vw, 62px); line-height: .95; letter-spacing: -.075em; }
-    .welcome p { margin: 0; font-size: clamp(18px, 2.2vw, 27px); font-weight: 700; letter-spacing: -.045em; }
-    .divider { height: 1px; margin: 0 var(--page-pad); background: var(--ink); }
-    .below-fold { padding: 58px var(--page-pad) 80px; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin: 0 0 24px; }
-    .section-head h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -.065em; }
-    #projects-section .section-head p { display: none; }
-    #research-section .section-head p { display: none; }
-    .project-grid { display: flex; align-items: flex-start; gap: clamp(12px, 1.6vw, 22px); padding: 0 0 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; cursor: grab; user-select: none; -webkit-user-select: none; }
-    .project-grid .project-card { cursor: inherit; }
-    .project-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
-    .project-card { flex: 0 0 62%; max-width: 100%; min-width: 0; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; text-decoration: none; }
-    .project-card:nth-child(2) { margin-top: 20px; }
-    .project-card:nth-child(3) { margin-top: 10px; }
-    .project-cover { display: block; width: 100%; aspect-ratio: 1.55 / 1; object-fit: cover; background: var(--soft); }
-    .project-card:nth-child(2) .project-cover { aspect-ratio: 1.8 / 1; }
-    .project-card:nth-child(3) .project-cover { aspect-ratio: 1.4 / 1; }
-    .project-grid::-webkit-scrollbar { height: 5px; }
-    .project-grid::-webkit-scrollbar-thumb { background: var(--muted); }
-    .project-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .project-copy { min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #000; background: #fff; transition: background .2s ease; }
-    .project-card:hover .project-copy { background: var(--soft); }
-    .project-card small { margin-bottom: 20px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .project-card h3 { max-width: 12em; min-height: 86px; margin: 0; font-size: clamp(23px, 2.7vw, 36px); font-weight: 400; line-height: .98; letter-spacing: -.055em; }
-    .research-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .research-item { position: relative; min-height: 219px; display: flex; flex-direction: column; align-items: flex-start; gap: 15px; padding: 20px; color: #000; background: #cccaca; text-decoration: none; transition: filter .2s ease; }
-    .research-item:hover { filter: brightness(.94); }
-    .research-item small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .research-item h3 { max-width: 13em; min-height: 68px; margin: auto 0 0; font-size: clamp(25px, 3vw, 40px); font-weight: 400; line-height: .98; letter-spacing: -.055em; }
-    .research-item p { max-width: 38em; margin: 0; color: #111; font-size: 14px; line-height: 1.4; }
-    .gallery-section { padding: 0 var(--page-pad) 66px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .gallery-place { display: flex; min-height: 190px; align-items: flex-end; margin: 0; padding: 16px; background: var(--soft); color: var(--ink); text-decoration: none; }
-    .gallery-place h3 { margin: 0; font-size: clamp(22px, 2.5vw, 32px); font-weight: 400; letter-spacing: -.05em; }
-    .about-section { margin-inline: var(--page-pad); padding: 52px 0 88px; border-top: 1px solid var(--ink); }
-    .about-profile { display: grid; grid-template-columns: .9fr 1.1fr; gap: 7vw; align-items: center; padding-bottom: 34px; }
-    .about-kicker, .about-label, .about-meta { margin: 0; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .about-profile > div { text-align: left; }
-    .about-profile h2 { margin: 0; font-size: clamp(64px, 8vw, 112px); line-height: .95; letter-spacing: -.09em; }
-    .about-location { margin: 14px 0 0; color: var(--ink); font-size: clamp(22px, 2.6vw, 34px); font-weight: 700; line-height: 1.05; letter-spacing: -.055em; }
-    .about-avatar { display: block; width: clamp(150px, 18vw, 270px); aspect-ratio: 1; justify-self: end; border-radius: 50%; object-fit: cover; background: var(--soft); }
-    .about-visual { position: relative; margin: 0; background: var(--soft); }
-    .about-visual img { display: block; width: 100%; height: clamp(250px, 38vw, 500px); object-fit: cover; object-position: center 45%; }
-    .about-visual figcaption { position: absolute; right: 12px; bottom: 12px; padding: 8px 10px; background: #ffffffdf; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-    .about-fields { display: grid; grid-template-columns: .9fr 1.1fr; gap: 7vw; padding: 18px 0 54px; border-bottom: 1px solid var(--line); }
-    .about-field-list { display: flex; flex-wrap: wrap; gap: 7px; }
-    .about-field { padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
-    .about-story { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 50px 0 52px; }
-    .about-story-heading { align-self: start; }
-    .about-story-heading h3 { max-width: 900px; margin: 12px 0 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.04; letter-spacing: -.06em; }
-    .about-copy { max-width: 750px; }
-    .about-copy p { margin: 0 0 22px; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.55; }
-    .about-quote { margin: 32px 0; padding: 0; border: 0; color: var(--ink); font-size: clamp(16px, 1.7vw, 20px) !important; line-height: 1.55 !important; font-weight: 700; letter-spacing: normal; }
-    .about-current { display: grid; grid-template-columns: 1.05fr .95fr; gap: 7vw; align-items: center; padding: 28px 0 46px; border-top: 1px solid var(--line); }
-    .about-current img { display: block; width: 100%; min-height: 230px; max-height: 390px; object-fit: cover; background: var(--soft); }
-    .about-current h3 { margin: 10px 0 12px; font-size: clamp(33px, 4vw, 52px); font-weight: 400; line-height: .98; letter-spacing: -.065em; }
-    .about-current p:not(.about-label) { max-width: 540px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .site-footer { padding: 36px var(--page-pad) 22px; background: #444; color: #fff; }
-    .footer-main { min-height: 170px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-content: space-between; }
-    .footer-brand { justify-self: start; color: #fff; font-size: clamp(38px, 5vw, 60px); font-weight: 800; line-height: .9; letter-spacing: -.08em; text-decoration: none; }
-    .footer-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: start; gap: 10px 24px; }
-    .footer-nav a, .footer-bottom a { color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
-    .footer-nav a:hover, .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .footer-tagline { margin: 0; color: #fff; font-size: 18px; font-weight: 700; }
-    .footer-contact { position: relative; justify-self: start; }
-    .contact-trigger { padding: 0; border: 0; background: transparent; cursor: pointer; }
-    .contact-trigger:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
-    .contact-popover { position: absolute; bottom: 100%; left: 0; z-index: 2; padding-bottom: 12px; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility .15s ease; }
-    .contact-popover a { display: block; padding: 14px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 0 8px 24px #0003; font-size: 15px; white-space: nowrap; text-decoration: none; }
-    .contact-popover a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .footer-contact:hover .contact-popover, .footer-contact:focus-within .contact-popover { opacity: 1; visibility: visible; }
-    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 18px; border-top: 1px solid #777; color: #bbb; font-size: 11px; }
-    @media (max-width: 760px) {
-      :root { --brand-row-height: 76px; }
-      .brand-row { height: 76px; min-height: 76px; }
-      .nav-row { min-height: 54px; gap: 0 clamp(5px, 1.2vw, 10px); overflow: visible; }
-      .nav-trigger { min-height: 54px; font-size: clamp(12px, 2.7vw, 16px); }
-      .search-wrap { width: 36px; height: 54px; flex-basis: 36px; margin: 0 0 0 auto; padding: 0; border: 0; }
-      .search-toggle { width: 36px; height: 40px; }
-      #siteSearch { padding: 8px 6px 8px 10px; }
-      .clear-search { display: block; }
-      .mega-panel { padding-top: 22px; }
-      .mega-inner { grid-template-columns: 1fr; gap: 24px; }
-      .menu-intro { max-width: 540px; }
-      .year-content { grid-template-columns: 1fr; gap: 8px; }
-      .menu-project { min-height: 0; }
-      .project-grid { gap: 12px; }
-      .project-card { flex-basis: 78%; }
-      .project-card:nth-child(2) { margin-top: 14px; }
-      .project-card:nth-child(3) { margin-top: 7px; }
-      .project-cover, .project-card:nth-child(2) .project-cover, .project-card:nth-child(3) .project-cover { aspect-ratio: 1.4 / 1; }
-      .project-copy { min-height: 160px; padding: 12px; }
-      .project-card h3 { min-height: 62px; font-size: clamp(19px, 5vw, 27px); }
-      .research-list { grid-template-columns: 1fr; gap: 8px; }
-      .research-item { min-height: 219px; padding: 16px; }
-      .research-item h3 { min-height: 62px; }
-      .gallery-grid { grid-template-columns: 1fr; gap: 8px; }
-      .gallery-place { min-height: 120px; }
-      .about-section { padding: 34px 0 64px; }
-      .about-profile, .about-fields, .about-story, .about-current { grid-template-columns: 1fr; gap: 17px; }
-      .about-profile { padding-bottom: 24px; }
-      .about-profile h2 { font-size: clamp(56px, 16vw, 82px); }
-      .about-avatar { width: clamp(120px, 34vw, 190px); justify-self: start; }
-      .about-visual img { height: 64vw; min-height: 235px; max-height: 380px; }
-      .about-fields { padding-bottom: 36px; }
-      .about-story { padding: 36px 0 30px; }
-      .about-story-heading h3 { max-width: 520px; }
-      .about-copy p { margin-bottom: 17px; }
-      .about-quote { margin: 24px 0; }
-      .about-current { padding: 24px 0 34px; }
-      .about-current img { min-height: 220px; }
-      .footer-main { min-height: 230px; grid-template-columns: 1fr; gap: 24px; }
-      .footer-nav { justify-content: flex-start; }
-      .footer-bottom { flex-direction: column; }
-    }
-    @media (max-width: 380px) {
-      .nav-row { gap: 0 4px; }
-      .nav-trigger { font-size: 11px; }
-      .search-wrap, .search-toggle { width: 32px; flex-basis: 32px; }
-      .search-icon { width: 20px; height: 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rexli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <script type="module" src="/assets/main.js?v=3" defer></script>
+  </head>
 
-    @media (max-width: 400px) {
-      .nav-row { gap: 0 4px; }
-      .nav-trigger { font-size: clamp(10px, 2.7vw, 12px); white-space: nowrap; }
-      .search-wrap { width: 28px; flex-basis: 28px; }
-      .search-toggle { width: 28px; }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header" id="top">
-    <div class="brand-row">
-      <a class="brand" href="#top" aria-label="Rex Li home">RexLi</a>
-    </div>
-    <nav class="nav-row" aria-label="Main navigation">
-      <button class="nav-trigger" type="button" data-panel="projects" aria-expanded="false" aria-controls="menu-panel">Projects</button>
-      <button class="nav-trigger" type="button" data-panel="researches" aria-expanded="false" aria-controls="menu-panel">Researches</button>
-      <button class="nav-trigger" type="button" data-panel="gallery" aria-expanded="false" aria-controls="menu-panel">Gallery</button>
-      <a class="nav-trigger nav-anchor" href="/music/">Music</a>
-      <a class="nav-trigger nav-anchor" href="#about-section">About</a>
-      <form class="search-wrap" id="searchForm" role="search">
-        <button class="search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="siteSearch"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2.1"/></svg></button>
-        <input id="siteSearch" type="search" placeholder="Search Rex Li" aria-label="Search Rex Li's work" autocomplete="off" hidden>
-        <button class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
-        <div class="search-results" id="searchResults" role="region" aria-live="polite" hidden></div>
-      </form>
-    </nav>
-    <div class="mega-panel" id="menu-panel" hidden>
-      <div class="mega-inner" id="panel-projects" hidden>
-        <div class="year-list">
-          <div class="year-group">
-            <button class="year-trigger" type="button" aria-expanded="true" aria-controls="year-2026"><span>2026</span><span aria-hidden="true">＋</span></button>
-            <div class="year-content" id="year-2026">
-              <a class="menu-project" href="project-detail.html?project=robin"><strong>Robin</strong></a>
-              <a class="menu-project" href="project-detail.html?project=a-machine-for-misunderstanding"><strong>A Machine for Misunderstanding</strong></a>
-              <a class="menu-project" href="project-detail.html?project=listener"><strong>Listener</strong></a>
-            </div>
+  <body>
+    <header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
           </div>
-          <div class="year-group">
-            <button class="year-trigger" type="button" aria-expanded="false" aria-controls="year-2025"><span>2025</span><span aria-hidden="true">＋</span></button>
-            <div class="year-content" id="year-2025" hidden>
-              <a class="menu-project" href="project-detail.html?project=music-classifier"><strong>NYUSH Music Classifier</strong></a>
-              <a class="menu-project" href="project-detail.html?project=inner-landscape"><strong>Inner Landscape</strong></a>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
             </div>
           </div>
         </div>
-      </div>
-      <div class="mega-inner" id="panel-researches" hidden>
-        <div class="menu-links">
-          <a class="menu-link" href="research-paper.html?paper=contingency"><strong>A Structural Spectrum of Contingency</strong></a>
-          <a class="menu-link" href="research-paper.html?paper=discipline"><strong>Discipline Without a Subject</strong></a>
-        </div>
-      </div>
-      <div class="mega-inner" id="panel-gallery" hidden>
-        <div class="menu-links">
-          <a class="menu-link" href="gallery-detail.html?place=japan"><strong>Japan</strong></a>
-          <a class="menu-link" href="gallery-detail.html?place=hungary"><strong>Hungary</strong></a>
-        </div>
-      </div>
-    </div>
-  </header>
+      </nav>
+    </header>
 
-  <main>
-    <section class="hero" aria-label="Featured image">
-      <img class="hero-image" src="assets/home-hero.jpg" alt="A lone figure standing in a grassy field beside the sea beneath a cloudy sky">
+
+    <main class="site-main">
+      <div class="main-container">
+
+
+<div class="project-list">
+  
+    <section
+      class="project-row"
+      data-tags="projects,music,research"
+      style="--rowOffset: 0;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/robin/?v=3">
+          Robin
+        </a>
+        <div class="project-desc">
+          instrument
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/robin/?v=3">
+
+
+<picture>
+  <img src="/img/robin-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/robin/?v=3">
+
+
+<picture>
+  <img src="/img/robin-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
     </section>
-    <section class="welcome" aria-labelledby="welcome-title">
-      <h1 id="welcome-title">Welcome</h1>
-      <p>Music. Technology. Philosophy.</p>
-    </section>
-    <div class="divider" role="separator"></div>
-
-    <section class="below-fold" id="projects-section" aria-labelledby="projects-title">
-      <div class="section-head"><h2 id="projects-title">Projects</h2></div>
-      <div class="project-grid" role="region" aria-label="Projects carousel" tabindex="0">
-        <a class="project-card" id="robin" href="project-detail.html?project=robin"><img class="project-cover" src="assets/covers/Robin.png" alt="Robin instrument and patch"><div class="project-copy"><small>2026</small><h3>Robin</h3></div></a>
-        <a class="project-card" id="machine" href="project-detail.html?project=a-machine-for-misunderstanding"><img class="project-cover" src="assets/covers/Machine.png" alt="A Machine for Misunderstanding"><div class="project-copy"><small>2026</small><h3>A Machine for Misunderstanding</h3></div></a>
-        <a class="project-card" id="listener" href="project-detail.html?project=listener"><img class="project-cover" src="assets/covers/listener.png" alt="Listener sound system"><div class="project-copy"><small>2026</small><h3>Listener</h3></div></a>
-        <a class="project-card" id="music-classifier" href="project-detail.html?project=music-classifier"><img class="project-cover" src="assets/covers/MusicClassifier.png" alt="Music genre classifier evaluation confusion matrix"><div class="project-copy"><small>2025</small><h3>NYUSH Music Classifier</h3></div></a>
-        <a class="project-card" id="inner-landscape" href="project-detail.html?project=inner-landscape"><img class="project-cover" src="assets/covers/InnerLandscape.svg" alt="Concept illustration for Inner Landscape"><div class="project-copy"><small>2025</small><h3>Inner Landscape</h3></div></a>
-      </div>
-    </section>
-    <section class="below-fold" id="research-section" aria-labelledby="research-title" style="padding-top:0">
-        <div class="section-head"><h2 id="research-title">Researches</h2></div>
-        <div class="research-list">
-          <a class="research-item" id="research-contingency" href="research-paper.html?paper=contingency"><small>01 · 2026</small><h3>A Structural Spectrum of Contingency</h3></a>
-          <a class="research-item" id="research-discipline" href="research-paper.html?paper=discipline"><small>02 · 2026</small><h3>Discipline Without a Subject</h3></a>
-        </div>
-      </section>
-      <section class="gallery-section" id="gallery-section" aria-labelledby="gallery-title">
-        <div class="section-head"><h2 id="gallery-title">Gallery</h2></div>
-        <div class="gallery-grid">
-          <a class="gallery-place" href="gallery-detail.html?place=japan" aria-label="Open Japan photo gallery"><h3>Japan</h3></a>
-          <a class="gallery-place" href="gallery-detail.html?place=hungary" aria-label="Open Hungary photo gallery"><h3>Hungary</h3></a>
-        </div>
-      </section>
-      <section class="about-section" id="about-section" aria-labelledby="about-section-title">
-        <div class="about-profile">
-          <div>
-            <h2 id="about-section-title">Rex Li</h2>
-            <p class="about-location">Nanjing, China</p>
-          </div>
-          <img class="about-avatar" src="assets/about-avatar.png" alt="Portrait of Rex Li">
-        </div>
-        <div class="about-story">
-          <div class="about-story-heading">
-            <h3>“My projects work across music, HCI, and technology. From following the rules to making room for surprise.”</h3>
-          </div>
-          <div class="about-copy">
-            <p>I began playing drums at six. More than ten years later, percussion still shapes how I hear time: through the weight of a stroke, the texture of a surface, and the pause before the next sound. I had no idea then how much it would shape my life.</p>
-            <p>I was first drawn to hip-hop and its flexible flows, where a performer can play with the beat rather than simply follow it. Frank Ocean opened up another way of listening for me. His music felt calm and spare, yet unexpectedly emotional. I began to hear music as a language, with stories carried by lyrics, arrangements, and the context around them.</p>
-            <p>In the summer of 2025, I built a music genre classifier with a convolutional neural network (CNN). It was my first time using a technical method to explore a question about music. The project showed me how computation could open new ways of working with sound, and it sparked my interest in building with code.</p>
-            <p>Photography gives me another way to pay attention. I enjoy noticing how light, framing, and timing can change the feeling of a scene. It lets me explore the world visually, alongside my work with sound and code.</p>
-            <p>In 2026, I brought these interests together in a portfolio titled The Communication. Its projects explore expression, misinterpretation, and listening through music and technology. Working across these fields lets me carry my questions into new areas of study and practice.</p>
-          </div>
-        </div>
-      </section>
-    <footer class="site-footer">
-      <div class="footer-main">
-        <a class="footer-brand" href="#top">RexLi</a>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#projects-section">Projects</a>
-          <a href="#research-section">Researches</a>
-          <a href="#gallery-section">Gallery</a>
-          <a href="/music/">Music</a>
-          <a href="#about-section">About</a>
-        </nav>
-        <div class="footer-contact">
-          <button class="footer-tagline contact-trigger" type="button" aria-describedby="contact-email">Contact</button>
-          <div class="contact-popover" id="contact-email"><a href="mailto:lirex20090113@gmail.com">lirex20090113@gmail.com</a></div>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research,music"
+      style="--rowOffset: 1;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/machine/?v=3">
+          A Machine for Misunderstanding
+        </a>
+        <div class="project-desc">
+          installation
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Rex Li</span><span><a href="#top">Back to top</a></span></div>
-    </footer>
-  </main>
-  <script>
-    const projectCarousel = document.querySelector('.project-grid');
-    let projectDrag = null;
-    let suppressProjectClick = false;
 
-    projectCarousel.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
-      const bounds = projectCarousel.getBoundingClientRect();
-      if (event.clientY >= bounds.top + projectCarousel.clientHeight) return;
-      suppressProjectClick = false;
-      projectDrag = {
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startScroll: projectCarousel.scrollLeft,
-        moved: false
-      };
-    });
+      <div class="project-thumbs">
+        
+         <a href="/projects/machine/?v=3">
 
-    projectCarousel.addEventListener('pointermove', (event) => {
-      if (!projectDrag || event.pointerId !== projectDrag.pointerId) return;
-      const distance = event.clientX - projectDrag.startX;
-      if (!projectDrag.moved) {
-        if (Math.abs(distance) < 6) return;
-        projectDrag.moved = true;
-        suppressProjectClick = true;
-        projectCarousel.classList.add('is-dragging');
-        projectCarousel.setPointerCapture(event.pointerId);
-      }
-      event.preventDefault();
-      projectCarousel.scrollLeft = projectDrag.startScroll - distance;
-    });
 
-    function finishProjectDrag(event) {
-      if (!projectDrag || (event.pointerId !== undefined && event.pointerId !== projectDrag.pointerId)) return;
-      const pointerId = projectDrag.pointerId;
-      projectDrag = null;
-      projectCarousel.classList.remove('is-dragging');
-      if (projectCarousel.hasPointerCapture(pointerId)) projectCarousel.releasePointerCapture(pointerId);
-      // The browser dispatches the release click before this timeout.
-      setTimeout(() => { suppressProjectClick = false; }, 0);
-    }
+<picture>
+  <img src="/img/machine-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/machine/?v=3">
 
-    window.addEventListener('pointerup', finishProjectDrag);
-    window.addEventListener('pointercancel', finishProjectDrag);
-    window.addEventListener('blur', finishProjectDrag);
-    projectCarousel.addEventListener('lostpointercapture', finishProjectDrag);
-    projectCarousel.addEventListener('dragstart', (event) => event.preventDefault());
-    projectCarousel.addEventListener('click', (event) => {
-      if (!suppressProjectClick) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }, true);
 
-    const navButtons = [...document.querySelectorAll('button.nav-trigger')];
-    const megaPanel = document.querySelector('#menu-panel');
-    const panelViews = [...document.querySelectorAll('.mega-inner')];
-    const searchForm = document.querySelector('#searchForm');
-    const searchToggle = document.querySelector('.search-toggle');
-    const searchInput = document.querySelector('#siteSearch');
-    const results = document.querySelector('#searchResults');
-    const clearSearch = document.querySelector('.clear-search');
-    function closeMenu() {
-      megaPanel.hidden = true;
-      panelViews.forEach((view) => view.hidden = true);
-      navButtons.forEach((button) => button.setAttribute('aria-expanded', 'false'));
-    }
-    function closeSearch() {
-      searchForm.classList.remove('is-open');
-      searchToggle.setAttribute('aria-expanded', 'false');
-      searchToggle.setAttribute('aria-label', 'Open search');
-      searchInput.hidden = true;
-      results.hidden = true;
-    }
-    navButtons.forEach((button) => button.addEventListener('click', () => {
-      const isOpen = button.getAttribute('aria-expanded') === 'true';
-      closeSearch();
-      closeMenu();
-      if (!isOpen) {
-        button.setAttribute('aria-expanded', 'true');
-        megaPanel.hidden = false;
-        document.querySelector(`#panel-${button.dataset.panel}`).hidden = false;
-      }
-    }));
-    document.querySelector('.nav-anchor[href="#about-section"]').addEventListener('click', () => { closeMenu(); closeSearch(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeMenu(); closeSearch(); } });
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('.site-header')) closeMenu();
-    });
-    document.querySelectorAll('.year-trigger').forEach((button) => button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!open));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = open;
-    }));
+<picture>
+  <img src="/img/machine-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/machine/?v=3">
 
-    const searchableItems = [
-      { title: 'Robin', category: 'Project · 2026', text: 'Custom gesture-based instrument, hardware design, Max/MSP, Ableton Live, Python', href: '#robin' },
-      { title: 'A Machine for Misunderstanding', category: 'Project · 2026', text: 'Text-to-sound experiment on communication, emotional language and interpretation', href: '#machine' },
-      { title: 'Listener', category: 'Project · In progress', text: 'Selective listening, place memory, VCV Rack, Nanjing field recordings', href: '#listener' },
-      { title: 'NYUSH Music Classifier', category: 'Project · 2025', text: 'MERT, audio machine learning, FMA-small, music genre classification', href: '#music-classifier' },
-      { title: 'Inner Landscape', category: 'Project · 2025', text: 'Music-self, self-reflection, playlist sharing, visual room, privacy', href: '#inner-landscape' },
-      { title: 'A Structural Spectrum of Contingency', category: 'Research · 2026', text: 'Gesture based musical instruments, expressive movement, nonlinear patterns, spectral analysis', href: '#research-contingency' },
-      { title: 'Discipline Without a Subject', category: 'Research · 2026', text: 'AI alignment, Foucault, discipline, preference training, linguistic diversity', href: '#research-discipline' },
-      { title: 'Music', category: 'Recordings', text: 'i should say i enjoy this existential crisis, break, get lost, well farewell, songs', href: '/music/' },
-      { title: 'About Rex Li', category: 'About', text: 'Artist, music technology, independent research, music and systems', href: '#about-section' },
-    ];
-    searchToggle.addEventListener('click', () => {
-      const isOpen = searchToggle.getAttribute('aria-expanded') === 'true';
-      if (isOpen) { closeSearch(); return; }
-      closeMenu();
-      searchForm.classList.add('is-open');
-      searchInput.hidden = false;
-      searchToggle.setAttribute('aria-expanded', 'true');
-      searchToggle.setAttribute('aria-label', 'Close search');
-      searchInput.focus();
-    });
-    function renderSearch() {
-      const query = searchInput.value.trim().toLowerCase();
-      clearSearch.hidden = !query;
-      if (!query) { results.hidden = true; results.innerHTML = ''; return; }
-      const matches = searchableItems.filter((item) => `${item.title} ${item.category} ${item.text}`.toLowerCase().includes(query));
-      results.hidden = false;
-      results.innerHTML = `<p class="search-caption">Search results</p>${matches.length ? matches.map((item) => `<a class="search-result" href="${item.href}"><strong>${item.title}</strong><span>${item.category} · ${item.text}</span></a>`).join('') : '<p class="search-empty">No results. Try a project, topic, or research title.</p>'}`;
-    }
-    searchInput.addEventListener('input', () => { if (searchInput.value.trim()) closeMenu(); renderSearch(); });
-    searchForm.addEventListener('submit', (event) => event.preventDefault());
-    clearSearch.addEventListener('click', () => { searchInput.value = ''; renderSearch(); searchInput.focus(); });
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('.search-wrap')) { closeSearch(); }
-    });
-    results.addEventListener('click', (event) => { if (event.target.closest('a')) closeSearch(); });
-  </script>
-</body>
+
+<picture>
+  <img src="/img/machine-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research,music"
+      style="--rowOffset: 2;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/listener/?v=3">
+          Listener
+        </a>
+        <div class="project-desc">
+          sound map
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/listener/?v=3">
+
+
+<picture>
+  <img src="/img/listener-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/listener/?v=3">
+
+
+<picture>
+  <img src="/img/listener-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/listener/?v=3">
+
+
+<picture>
+  <img src="/img/listener-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/listener/?v=3">
+
+
+<picture>
+  <img src="/img/listener-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/listener/?v=3">
+
+
+<picture>
+  <img src="/img/listener-4-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research"
+      style="--rowOffset: 3;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/music-classifier/">
+          Multimodal Music Classifier
+        </a>
+        <div class="project-desc">
+          machine learning
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/music-classifier/">
+
+
+<picture>
+  <img src="/img/music-classifier-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research"
+      style="--rowOffset: 4;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/china-thinks-big/">
+          China Thinks Big
+        </a>
+        <div class="project-desc">
+          research forum
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/china-thinks-big/">
+
+
+<picture>
+  <img src="/img/china-thinks-big-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/china-thinks-big/">
+
+
+<picture>
+  <img src="/img/china-thinks-big-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research"
+      style="--rowOffset: 5;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/feiyue-plan/">
+          Feiyue Plan, Nanjing University
+        </a>
+        <div class="project-desc">
+          fieldwork
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/feiyue-plan/">
+
+
+<picture>
+  <img src="/img/feiyue-plan-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/feiyue-plan/">
+
+
+<picture>
+  <img src="/img/feiyue-plan-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/feiyue-plan/">
+
+
+<picture>
+  <img src="/img/feiyue-plan-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,art"
+      style="--rowOffset: 6;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/nyush-ima/">
+          NYU Shanghai IMA Summer
+        </a>
+        <div class="project-desc">
+          summer program
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/nyush-ima/">
+
+
+<picture>
+  <img src="/img/nyush-ima-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/nyush-ima/">
+
+
+<picture>
+  <img src="/img/nyush-ima-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/nyush-ima/">
+
+
+<picture>
+  <img src="/img/nyush-ima-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/nyush-ima/">
+
+
+<picture>
+  <img src="/img/nyush-ima-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/nyush-ima/">
+
+
+<picture>
+  <img src="/img/nyush-ima-4-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,leadership"
+      style="--rowOffset: 7;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/ricci-scholars/">
+          RICCI Scholars
+        </a>
+        <div class="project-desc">
+          exchange
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/ricci-scholars/">
+
+
+<picture>
+  <img src="/img/ricci-scholars-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/ricci-scholars/">
+
+
+<picture>
+  <img src="/img/ricci-scholars-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research"
+      style="--rowOffset: 6;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/contingency/">
+          A Structural Spectrum of Contingency
+        </a>
+        <div class="project-desc">
+          paper
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/contingency/">
+
+
+<picture>
+  <img src="/img/contingency-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/contingency/">
+
+
+<picture>
+  <img src="/img/contingency-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/contingency/">
+
+
+<picture>
+  <img src="/img/contingency-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,research"
+      style="--rowOffset: 5;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/discipline-without-a-subject/">
+          Discipline Without a Subject
+        </a>
+        <div class="project-desc">
+          paper
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/discipline-without-a-subject/">
+
+
+<picture>
+  <img src="/img/discipline-without-a-subject-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/discipline-without-a-subject/">
+
+
+<picture>
+  <img src="/img/discipline-without-a-subject-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/discipline-without-a-subject/">
+
+
+<picture>
+  <img src="/img/discipline-without-a-subject-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/discipline-without-a-subject/">
+
+
+<picture>
+  <img src="/img/discipline-without-a-subject-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,music"
+      style="--rowOffset: 4;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/bass-drum/">
+          Bass Drum Performance
+        </a>
+        <div class="project-desc">
+          performance
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/bass-drum/">
+
+
+<picture>
+  <img src="/img/bass-drum-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,music"
+      style="--rowOffset: 3;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/jiangsu-percussion/">
+          Jiangsu Percussion Contest
+        </a>
+        <div class="project-desc">
+          competition
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/jiangsu-percussion/">
+
+
+<picture>
+  <img src="/img/jiangsu-percussion-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/jiangsu-percussion/">
+
+
+<picture>
+  <img src="/img/jiangsu-percussion-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,music"
+      style="--rowOffset: 2;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/pas-percussion-week/">
+          PAS China Percussion Week
+        </a>
+        <div class="project-desc">
+          ensemble
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/pas-percussion-week/">
+
+
+<picture>
+  <img src="/img/pas-percussion-week-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/pas-percussion-week/">
+
+
+<picture>
+  <img src="/img/pas-percussion-week-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,music"
+      style="--rowOffset: 1;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/rs-naive-early-life/">
+          R’s naïve early life
+        </a>
+        <div class="project-desc">
+          mixtape
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/rs-naive-early-life/">
+
+
+<picture>
+  <img src="/img/rs-naive-early-life-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,leadership"
+      style="--rowOffset: 0;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/student-union/">
+          Student Union
+        </a>
+        <div class="project-desc">
+          arts minister
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/student-union/">
+
+
+<picture>
+  <img src="/img/student-union-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,leadership"
+      style="--rowOffset: 1;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/school-press/">
+          School Press
+        </a>
+        <div class="project-desc">
+          press agency
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/school-press/">
+
+
+<picture>
+  <img src="/img/school-press-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/school-press/">
+
+
+<picture>
+  <img src="/img/school-press-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/school-press/">
+
+
+<picture>
+  <img src="/img/school-press-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/school-press/">
+
+
+<picture>
+  <img src="/img/school-press-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/school-press/">
+
+
+<picture>
+  <img src="/img/school-press-4-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,art"
+      style="--rowOffset: 2;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/daojie-collection/">
+          Collected Writings of R.
+        </a>
+        <div class="project-desc">
+          writing
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/daojie-collection/">
+
+
+<picture>
+  <img src="/img/daojie-collection-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,art"
+      style="--rowOffset: 3;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/kamakura/">
+          Kamakura
+        </a>
+        <div class="project-desc">
+          photography
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/kamakura/">
+
+
+<picture>
+  <img src="/img/kamakura-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/kamakura/">
+
+
+<picture>
+  <img src="/img/kamakura-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/kamakura/">
+
+
+<picture>
+  <img src="/img/kamakura-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/kamakura/">
+
+
+<picture>
+  <img src="/img/kamakura-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/kamakura/">
+
+
+<picture>
+  <img src="/img/kamakura-4-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,art"
+      style="--rowOffset: 4;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/hungary/">
+          Hungary
+        </a>
+        <div class="project-desc">
+          photography
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/hungary/">
+
+
+<picture>
+  <img src="/img/hungary-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/hungary/">
+
+
+<picture>
+  <img src="/img/hungary-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/hungary/">
+
+
+<picture>
+  <img src="/img/hungary-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/hungary/">
+
+
+<picture>
+  <img src="/img/hungary-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+    <section
+      class="project-row"
+      data-tags="projects,art"
+      style="--rowOffset: 5;"
+    >
+      <div class="project-meta">
+        <a class="project-title" href="/projects/fireworks/">
+          Fireworks
+        </a>
+        <div class="project-desc">
+          photography
+        </div>
+      </div>
+
+      <div class="project-thumbs">
+        
+         <a href="/projects/fireworks/">
+
+
+<picture>
+  <img src="/img/fireworks-0-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/fireworks/">
+
+
+<picture>
+  <img src="/img/fireworks-1-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/fireworks/">
+
+
+<picture>
+  <img src="/img/fireworks-2-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+         <a href="/projects/fireworks/">
+
+
+<picture>
+  <img src="/img/fireworks-3-360.jpeg" loading="lazy" decoding="async" alt="">
+</picture>
+</a>
+        
+      </div>
+    </section>
+  
+</div>
+        
+      </div>
+    </main>
+    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+    <script>
+      // Flickity measures height before photos load; re-measure once each photo arrives.
+      (function () {
+        function fit(el) { var f = window.Flickity && Flickity.data(el); if (f) f.resize(); }
+        document.querySelectorAll(".gallery img").forEach(function (img) {
+          if (!img.complete) img.addEventListener("load", function () { fit(img.closest(".gallery")); });
+        });
+        window.addEventListener("load", function () { document.querySelectorAll(".js-flickity").forEach(fit); });
+      })();
+    </script>
+  </body>
 </html>

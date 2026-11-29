@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rexli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <script type="module" src="/assets/main.js?v=3" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
+          </div>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+
+    <main class="site-main">
+      <div class="main-container">
+
+  <div class="project-page-main">
+    <div class="project-page-meta">
+      <div class="project-page-title">
+        Multimodal Music Classifier
+      </div>
+      <div class="project-page-desc">
+        <h2>machine learning</h2>
+      </div>
+    </div>
+  <p>At NYU Shanghai's AI Summer Program, I studied machine learning and built a music classifier trained on 2,000 audio files. I investigated a hybrid jazz-electronic sample that the model misclassified as classical with 91% confidence, and open-sourced the model.</p>
+<p>As group leader of a multicultural team, I wrote the code while my teammates prepared the slides and script. Named an Outstanding Program Graduate.</p>
+
+<p><div class="gallery-container">
+<div class="gallery js-flickity"
+           data-flickity='{ "wrapAround": true, "imagesLoaded": true, "percentPosition": true, "adaptiveHeight": true }'>
+<div class="gallery-cell"><img src="music-classifier01.jpg" alt=""></div>
+</div>
+</div></p>
+
+
+  </div>
+
+  <footer class="project-page-main">
+  <hr>
+  <div class="project-page-footer">
+
+    <p>Title: Multimodal Music Classifier</p>
+
+
+
+
+  
+    <p>Date: 2025-07</p>
+  
+  </div>
+</footer>
+
+      </div>
+    </main>
+    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+    <script>
+      // Flickity measures height before photos load; re-measure once each photo arrives.
+      (function () {
+        function fit(el) { var f = window.Flickity && Flickity.data(el); if (f) f.resize(); }
+        document.querySelectorAll(".gallery img").forEach(function (img) {
+          if (!img.complete) img.addEventListener("load", function () { fit(img.closest(".gallery")); });
+        });
+        window.addEventListener("load", function () { document.querySelectorAll(".js-flickity").forEach(fit); });
+      })();
+    </script>
+  </body>
+</html>

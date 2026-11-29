@@ -1,0 +1,48 @@
+/*
+colors (notes from old file)
+background e0e0e0 //???
+text 36494E //green gray
+4C5B5C //light gray
+C84630 //orange
+120D31 //russian violet
+F1F7ED //mint cream
+*/
+
+:root[data-theme="dark"] {
+  /*--bg: #0f0f0f;
+  --text: #f2f2f2;
+  --nav-link: #0f0f0f;*/
+  --bg: #0f0f0f;
+  --text: #f5e7e7;
+  --nav-link: #0f0f0f;
+}
+
+:root[data-theme="light"] {
+  /*--bg: #fff;
+  --text: #111;
+  --nav-link: #fff;*/
+  --bg: #fcf7f0;
+  --text: #1e1b18;
+  --nav-link: #fcf7f0;
+}
+
+:root{
+  /* used in your navbar links currently */
+  --nav-link: #000000;
+
+  --radius: 6px;
+
+  --font: "Inconsolata", serif;
+  --fs-1: 1.5rem;
+  --fs-2: 1rem;
+  --lh: 1.6;
+
+  --gap-s: 0.5rem;
+  --gap-m: 1.3rem;
+  --gap-l: 1rem;
+  --gap-xl: 10rem;
+
+  --thumb-w: 80px;
+  --site-max-w: 1400px;
+  --project-title-width: 800px;
+}

@@ -4,29 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Machine for Misunderstanding — Rex Li</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nav.css?v=3">
+<script type="module" src="/assets/main.js?v=2" defer></script>
 <style>
 /* VOICE: same wall as before; cards carry the work, mostly as diagrams.
    IDEA: dark page, light 16:9 cards stacked like exported slides.
    PICTURE: a live 3D model of the installation running one round.
-   COLOUR and TYPE: navy page, pale grey cards, near-black ink, red accent, blue for the sender / model. Montserrat, EB Garamond for dialogue.
+   COLOUR and TYPE: navy page, pale grey cards, near-black ink, red accent, blue for the sender / model. "Inconsolata",monospace Garamond for dialogue.
    LAYOUT: one 920px column; yellow marks = still to fill. */
 :root{--page:#21253a;--pageink:#eef0f6;--pagemute:#a9aec4;--card:#efefef;--ink:#151515;--mute:#666;--line:#d6d6d6;--ph:#e2e2e2;--sig:#d62b1f;--blue:#2f5d9e;--todo:#fff1c7;--todoink:#7a5a00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.55 "Inconsolata",monospace;overflow-x:clip}
 .wrap{max-width:920px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
-h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18px;border-bottom:2px solid var(--pageink);display:inline-block;padding-right:clamp(40px,12vw,160px);text-wrap:balance}
+h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bottom:18px;border-bottom:2px solid var(--pageink);display:inline-block;padding-right:clamp(40px,12vw,160px);text-wrap:balance}
 .lede{margin:22px 0 0;max-width:62ch}
 .video{margin-top:32px;aspect-ratio:16/9;background:#000}
 .video iframe{display:block;width:100%;height:100%;border:0}
-.card{background:var(--card);color:var(--ink);margin-top:32px;aspect-ratio:16/9;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,48px);display:flex;flex-direction:column;font-family:Montserrat,Inter,sans-serif}
-.card h2{font:700 clamp(20px,3vw,32px)/1.1 Montserrat,sans-serif;margin:0 0 clamp(12px,2vw,22px)}
-.card p,.card li{font-size:clamp(11px,1.45vw,15px);line-height:1.4;font-weight:500}
+.card{background:var(--card);color:var(--ink);margin-top:32px;aspect-ratio:16/9;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,48px);display:flex;flex-direction:column;font-family:"Inconsolata",monospace}
+.card h2{font:700 clamp(20px,3vw,32px)/1.1 "Inconsolata",monospace;margin:0 0 clamp(12px,2vw,22px)}
+.card p,.card li{font-size:clamp(13.75px,1.81vw,18.75px);line-height:1.4;font-weight:500}
 .body{flex:1;display:grid;gap:clamp(10px,2vw,24px)}
 .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
-.ph{background:var(--ph);border:1px dashed #b9b9b9;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font:500 clamp(10px,1.2vw,13px)/1.3 Inter,sans-serif;padding:6px}
-.todo{background:var(--todo);color:var(--todoink);padding:0 5px;border-radius:2px;font-family:Inter,sans-serif}
-.small{font-size:clamp(9.5px,1.15vw,12.5px)!important;color:var(--mute);margin:0}
+.ph{background:var(--ph);border:1px dashed #b9b9b9;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font:500 clamp(12.5px,1.5vw,16.25px)/1.3 "Inconsolata",monospace;padding:6px}
+.todo{background:var(--todo);color:var(--todoink);padding:0 5px;border-radius:2px;font-family:"Inconsolata",monospace}
+.small{font-size:clamp(11.88px,1.44vw,15.62px)!important;color:var(--mute);margin:0}
 /* motivation */
 .mot{align-content:center}
 .mot p{margin:0 0 12px}
@@ -34,14 +36,14 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 .mot ol{margin:0 0 8px;padding-left:1.4em}
 .mot li{margin:0}
 .chips{display:flex;gap:4px;flex-wrap:wrap}
-.chips span{font:700 clamp(9px,1.1vw,12px) Montserrat;border:1px solid var(--ink);padding:2px 7px;border-radius:10px;background:#fff}
+.chips span{font:700 clamp(11.25px,1.38vw,15px) "Inconsolata",monospace;border:1px solid var(--ink);padding:2px 7px;border-radius:10px;background:#fff}
 .chips .off{border-color:#c4c4c4;color:#b0b0b0;background:transparent;text-decoration:line-through}
 .chips .vad{border-color:var(--sig);color:var(--sig)}
 /* installation */
 .inst{align-content:center}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2vw,20px)}
 .steps li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:baseline}
-.steps .n{font:700 clamp(18px,2.6vw,28px) Montserrat;color:var(--sig)}
+.steps .n{font:700 clamp(18px,2.6vw,28px) "Inconsolata",monospace;color:var(--sig)}
 .card .steps .t{font-size:clamp(13px,1.9vw,20px);line-height:1.35;font-weight:500}
 .full{padding:0;background:#0c0f14}
 .stage{display:block;width:100%;height:100%;flex:1;border:0}
@@ -49,14 +51,14 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 .auto{aspect-ratio:auto}
 .pd{display:grid;gap:clamp(16px,2.6vw,28px);align-content:start}
 .pd figure{margin:0}
-.pd h3{font:700 clamp(12px,1.7vw,18px)/1.15 Montserrat;margin:0 0 8px}
+.pd h3{font:700 clamp(15px,2.12vw,22.5px)/1.15 "Inconsolata",monospace;margin:0 0 8px}
 .pd h3 i{font-style:normal;color:var(--sig);margin-right:.3em}
 .pd img{display:block;width:100%;height:auto;border-radius:6px}
 .pair{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(8px,1.4vw,14px);align-items:end}
-.pd figcaption{margin-top:8px;font-size:clamp(9.5px,1.15vw,12.5px);line-height:1.35;color:var(--mute);font-weight:500}
+.pd figcaption{margin-top:8px;font-size:clamp(11.88px,1.44vw,15.62px);line-height:1.35;color:var(--mute);font-weight:500}
 /* listen */
 .ex{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(8px,1.6vw,18px);align-items:center;background:#fff;border:1px solid var(--line);padding:clamp(8px,1.6vw,16px)}
-.card .ex .q{font:400 clamp(13px,1.8vw,19px)/1.3 'EB Garamond',Georgia,serif;margin:0}
+.card .ex .q{font:400 clamp(13px,1.8vw,19px)/1.3 "Inconsolata",monospace;margin:0}
 .ex .ph{min-height:44px}
 .ex audio{width:100%;height:44px}
 .listen{display:grid;gap:clamp(8px,1.4vw,12px);margin-top:clamp(14px,2.4vw,24px)}
@@ -65,25 +67,25 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 .card .bt2 .lead{font-weight:700;margin:0}
 .big6{color:var(--sig)}
 .lg2{display:flex;flex-wrap:wrap;gap:6px 22px}
-.card .lg2 span{font-size:clamp(11px,1.4vw,15px);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.card .lg2 span{font-size:clamp(13.75px,1.75vw,18.75px);font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .lg2 i{display:inline-block;width:16px;height:12px;border-radius:0 3px 3px 0}
 i.m{background:var(--blue)}i.s{background:var(--sig)}
 .grs{display:grid;gap:clamp(14px,2.4vw,26px)}
 .gr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:12px;align-items:center}
 .gr>div{display:grid;gap:clamp(4px,.6vw,6px)}
-.card .gr span{font-size:clamp(10.5px,1.3vw,14px);font-weight:500;color:var(--mute)}
+.card .gr span{font-size:clamp(13.12px,1.62vw,17.5px);font-weight:500;color:var(--mute)}
 .card .gr p{margin:0;line-height:0}
 .gr i{display:block;height:clamp(14px,2.2vw,24px);border-radius:0 4px 4px 0}
 /* dialogue */
 .card .sub{margin:calc(-1 * clamp(6px,1.2vw,14px)) 0 clamp(10px,1.6vw,18px);color:var(--mute)}
 .ims{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
 .im{background:#fff;border-radius:12px;padding:clamp(8px,1.4vw,14px);display:flex;flex-direction:column;gap:clamp(4px,.8vw,8px)}
-.card .im .rd{font-size:clamp(9.5px,1.15vw,12px);color:var(--mute);font-weight:500}
+.card .im .rd{font-size:clamp(11.88px,1.44vw,15px);color:var(--mute);font-weight:500}
 .ma,.mb{display:flex;flex-direction:column;max-width:82%}
 .ma{align-self:flex-start;align-items:flex-start}
 .mb{align-self:flex-end;align-items:flex-end}
-.im small{font:700 clamp(8.5px,1vw,11px) Montserrat;color:var(--mute);margin:0 8px 2px}
-.card .im p{margin:0;padding:clamp(5px,.9vw,9px) clamp(9px,1.3vw,13px);border-radius:16px;font-size:clamp(10px,1.25vw,13.5px);line-height:1.3}
+.im small{font:700 clamp(10.62px,1.25vw,13.75px) "Inconsolata",monospace;color:var(--mute);margin:0 8px 2px}
+.card .im p{margin:0;padding:clamp(5px,.9vw,9px) clamp(9px,1.3vw,13px);border-radius:16px;font-size:clamp(12.5px,1.56vw,16.88px);line-height:1.3}
 .ma p{background:#e5e5ea;color:#111;border-bottom-left-radius:4px}
 .mb p{background:var(--sig);color:#fff;border-bottom-right-radius:4px}
 .pur .todo{display:block;padding:14px;line-height:1.6}
@@ -91,15 +93,15 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
 .app .gh{display:flex;align-items:center;gap:clamp(10px,1.6vw,16px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(12px,2vw,20px);color:var(--ink);text-decoration:none}
 .app .gh:hover,.app .gh:focus-visible{border-color:var(--ink)}
 .app .gh svg{flex:none;width:clamp(24px,3vw,32px);height:auto}
-.app .gh b{display:block;font:700 clamp(12px,1.6vw,17px) Montserrat}
-.app .gh span{display:block;font:500 clamp(10px,1.25vw,13.5px) Montserrat;color:var(--mute);overflow-wrap:anywhere}
-.app .gh .go{margin-left:auto;color:var(--sig);font:700 clamp(14px,2vw,22px) Montserrat}
+.app .gh b{display:block;font:700 clamp(15px,2vw,21.25px) "Inconsolata",monospace}
+.app .gh span{display:block;font:500 clamp(12.5px,1.56vw,16.88px) "Inconsolata",monospace;color:var(--mute);overflow-wrap:anywhere}
+.app .gh .go{margin-left:auto;color:var(--sig);font:700 clamp(14px,2vw,22px) "Inconsolata",monospace}
 @media(max-width:640px){
  .card{aspect-ratio:auto}
  .full{aspect-ratio:3/4!important}
  .inst,.pair,.ex,.ims{grid-template-columns:minmax(0,1fr)}
  .arr{transform:rotate(90deg);justify-self:start}
- .card p,.card li{font-size:13px}
+ .card p,.card li{font-size:16.25px}
 }
 @page{size:A4 landscape;margin:10mm}
 @media print{
@@ -111,8 +113,48 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
  .pp{display:none}
 }
 </style>
+<style>:root[data-theme]{--page:var(--bg);--pageink:var(--text);--pagemute:color-mix(in srgb,var(--text) 55%,var(--bg));--card:var(--bg);--ink:var(--text);--mute:color-mix(in srgb,var(--text) 60%,var(--bg));--line:color-mix(in srgb,var(--text) 15%,var(--bg));--ph:color-mix(in srgb,var(--text) 8%,var(--bg))}.card{border-top:1px solid var(--line)}.mot,.lede{max-width:none}@media(min-width:641px){.it{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}</style>
 </head>
 <body>
+<header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
+          </div>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
 <div class="wrap">
 
 <h1>A Machine for Misunderstanding</h1>

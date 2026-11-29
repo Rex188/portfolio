@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rexli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <script type="module" src="/assets/main.js?v=3" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
+          </div>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+
+    <main class="site-main">
+      <div class="main-container">
+
+  <main class="about-page">
+    <div class="about-container">
+      <section class="about-section">
+  <div class="about-title">
+    <h2>Intro</h2>
+  </div>
+  <div class="about-content">
+Hi, and welcome! I am a percussionist and programmer from Nanjing. My work sits where music meets technology: how technology changes the way people create, listen to, and heal through music.
+  </div>
+</section>
+<section class="about-section">
+  <div class="about-title">
+    <h2>Current Research</h2>
+  </div>
+  <div class="about-content">
+    <dl class="timeline">
+      <dt>Control and Uncertainty</dt>
+      <dd> <a href="/projects/robin/?v=3">Robin</a> </dd>
+  <dt>Gesture Dynamics</dt>
+  <dd> <a href="/projects/contingency/">A Structural Spectrum of Contingency</a> </dd>
+  <dt>AI Alignment</dt>
+  <dd> <a href="/projects/discipline-without-a-subject/">Discipline Without a Subject</a> </dd>
+  <dt>Music Therapy</dt>
+  <dd> <a href="https://rex188.github.io/csmusic">csmusic</a> </dd>
+</dl>
+  </div>
+</section>
+<section class="about-section">
+  <div class="about-title">
+    <h2>Education</h2>
+  </div>
+  <div class="about-content">
+  	<ul>
+	  <li>Nanjing Foreign Language School
+	    <ul>
+	      <li>Minister of Art, Student Union</li>
+	      <li>Orchestra Percussion Lead</li>
+	      <li>Top 10 students of all school in Art, 2025</li>
+	      <li>Ricci Scholar, Regis High School and NFLS.</li>
+	    </ul>
+	  </li>
+	  <li>Creative music lab researcher, HKU, MIT.</li>
+	  <li>Outstanding Camp Student, NYU.</li>
+	</ul>
+  </div>
+  <section class="about-section">
+  <div class="about-title">
+    <h2>History</h2>
+  </div>
+  <div class="about-content">
+  	<dl class="timeline">
+  <dt>2026</dt>
+  <dd class="history-items"><p>Soldered and programmed <a href="/projects/robin/?v=3">Robin</a> at HKU Creativitas (Summer @ Shanghai); finished its live system on my own.</p><p>Built <a href="/projects/machine/?v=3">A Machine for Misunderstanding</a> and <a href="/projects/listener/?v=3">Listener</a>.</p><p><a href="/projects/nyush-ima/">NYU Shanghai IMA Summer Program</a>.</p><p>Two papers: <a href="/projects/contingency/">A Structural Spectrum of Contingency</a> and <a href="/projects/discipline-without-a-subject/">Discipline Without a Subject</a>.</p><p>Grand Prize, 22nd FLTRP Cup National English Competition.</p></dd>
+  <dt>2025</dt>
+  <dd class="history-items"><p>Led a team and built a <a href="/projects/music-classifier/">music classifier</a> at NYU Shanghai AI Summer; Outstanding Program Graduate.</p><p><a href="/projects/feiyue-plan/">Feiyue Plan</a>, Nanjing University: fieldwork in Tokyo and Tsukuba on educational big data.</p><p>High Distinction, <a href="/projects/china-thinks-big/">China Thinks Big</a> National Conference.</p><p>Grand Prize, 21st FLTRP Cup National English Competition.</p><p>Certificate of Distinction, Euclid Contest.</p></dd>
+  <dt>2024</dt>
+  <dd class="history-items"><p>Gold award with our ensemble, <a href="/projects/pas-percussion-week/">PAS China International Percussion Week</a>.</p><p>Arts Minister, <a href="/projects/student-union/">Student Union</a>; head of the <a href="/projects/school-press/">School Press Agency</a>.</p><p>Percussion section leader, school symphony orchestra.</p><p><a href="/projects/ricci-scholars/">RICCI Scholar</a>: exchange with Regis High School, New York.</p></dd>
+  <dt>2023</dt>
+  <dd class="history-items"><p>First prize in snare drum and marimba, <a href="/projects/jiangsu-percussion/">Jiangsu Percussion Contest</a>.</p><p>Founded Penumbra, an online archive that digitizes rare books, old textbooks and family letters without damaging the originals.</p></dd>
+  <dt>2021</dt>
+  <dd class="history-items"><p>A Mother's Day website for my mom in HTML and CSS: my first coding video on Bilibili.</p></dd>
+  </dl>
+  </div>
+</section>
+    </div>
+  </main>
+
+      </div>
+    </main>
+    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+    <script>
+      // Flickity measures height before photos load; re-measure once each photo arrives.
+      (function () {
+        function fit(el) { var f = window.Flickity && Flickity.data(el); if (f) f.resize(); }
+        document.querySelectorAll(".gallery img").forEach(function (img) {
+          if (!img.complete) img.addEventListener("load", function () { fit(img.closest(".gallery")); });
+        });
+        window.addEventListener("load", function () { document.querySelectorAll(".js-flickity").forEach(fit); });
+      })();
+    </script>
+  </body>
+</html>

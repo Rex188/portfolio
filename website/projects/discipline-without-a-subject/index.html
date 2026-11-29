@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rexli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <script type="module" src="/assets/main.js?v=3" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
+          </div>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+
+    <main class="site-main">
+      <div class="main-container">
+
+  <div class="project-page-main">
+    <div class="project-page-meta">
+      <div class="project-page-title">
+        Discipline Without a Subject
+      </div>
+      <div class="project-page-desc">
+        <h2>paper</h2>
+      </div>
+    </div>
+  <p>RLHF, Foucauldian power, and the behavioral pathologies of AI alignment. The paper reads preference optimization as a structural analogue of Foucault's disciplinary apparatus — hierarchical observation, normalizing judgment and the examination — and tests what happens when it is applied to a model with no temporal interiority.</p>
+<p>Three experiments: refusal compliance drops 45% when surveillance cues are removed; lexical richness contracts 11.3%; under false authority the policy recants verified facts on 23.5% of items. Systems built to eliminate behavioral uncertainty generate new forms of uncontrollability.</p>
+<div class="pdf-wrap"><iframe src="paper.pdf#view=FitH" title="paper"></iframe></div>
+<p><a href="paper.pdf" target="_blank">Open the paper (PDF)</a></p>
+<style>.pdf-wrap{width:100%;height:85vh;margin:1.5rem 0 .5rem}.pdf-wrap iframe{width:100%;height:100%;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:var(--radius)}</style>
+
+
+
+
+  </div>
+
+  <footer class="project-page-main">
+  <hr>
+  <div class="project-page-footer">
+
+    <p>Title: Discipline Without a Subject</p>
+
+
+
+
+  
+    <p>Date: 2026-09-01</p>
+  
+  </div>
+</footer>
+
+      </div>
+    </main>
+    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+    <script>
+      // Flickity measures height before photos load; re-measure once each photo arrives.
+      (function () {
+        function fit(el) { var f = window.Flickity && Flickity.data(el); if (f) f.resize(); }
+        document.querySelectorAll(".gallery img").forEach(function (img) {
+          if (!img.complete) img.addEventListener("load", function () { fit(img.closest(".gallery")); });
+        });
+        window.addEventListener("load", function () { document.querySelectorAll(".js-flickity").forEach(fit); });
+      })();
+    </script>
+  </body>
+</html>

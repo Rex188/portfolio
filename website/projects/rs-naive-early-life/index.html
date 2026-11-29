@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rexli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <script type="module" src="/assets/main.js?v=3" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
+          </div>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+
+    <main class="site-main">
+      <div class="main-container">
+
+  <div class="project-page-main">
+    <div class="project-page-meta">
+      <div class="project-page-title">
+        R’s naïve early life
+      </div>
+      <div class="project-page-desc">
+        <h2>mixtape</h2>
+      </div>
+    </div>
+  <style>
+.bc{border:1px solid #ccc;background:#fff;color:#333;font-family:"Helvetica Neue",Arial,sans-serif;margin:1.5rem 0}
+.bc-top{display:flex;border-bottom:1px solid #e5e5e5}
+.bc-cover{width:150px;flex:0 0 150px;border-right:1px solid #e5e5e5;display:flex;align-items:center;justify-content:center}
+.bc-cover img{width:100%;height:auto;display:block}
+.bc-main{flex:1;padding:14px 18px 16px;min-width:0}
+.bc-title{color:#0687f5;font-weight:bold;font-size:18px;line-height:1.2}
+.bc-by{font-size:16px;margin-top:6px}
+.bc-ctrl{display:flex;align-items:center;gap:18px;margin-top:14px}
+.bc-play{width:64px;height:64px;flex:0 0 64px;border:1px solid #ccc;border-radius:3px;background:#fff;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bc-play svg{width:26px;height:26px;fill:#222}
+.bc-mid{flex:1;min-width:0}
+.bc-now{font-size:13px;color:#555;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-now span{color:#999;margin-left:6px}
+.bc-bar{position:relative;height:14px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.bc-thumb{position:absolute;top:-1px;left:0;width:30px;height:14px;border:1px solid #bbb;background:#eee;box-sizing:content-box}
+.bc-skip{background:none;border:none;padding:0;cursor:pointer;display:flex}
+.bc-skip svg{width:30px;height:18px;fill:#888}
+.bc-skip:disabled svg{fill:#ddd}
+.bc-skip:disabled{cursor:default}
+.bc-list{list-style:none;margin:0;padding:0 18px 12px}
+.bc-list li{display:flex;align-items:center;gap:22px;padding:12px 18px;border-bottom:1px solid #e5e5e5;font-size:16px;cursor:pointer}
+.bc-list li:hover{background:#f6f6f6}
+.bc-list li.on{font-weight:bold}
+.bc-list .n{width:18px;text-align:right}
+.bc-list .t{flex:1;min-width:0}
+.bc-list .d{color:#777}
+@media (max-width:600px){.bc-cover{width:96px;flex-basis:96px}.bc-play{width:48px;height:48px;flex-basis:48px}.bc-ctrl{gap:10px}.bc-list li{gap:12px;padding:10px 6px}}
+</style>
+
+<div class="bc" id="bc">
+  <div class="bc-top">
+    <div class="bc-cover"><img src="cover.jpg" alt="R's naïve early life cover"></div>
+    <div class="bc-main">
+      <div class="bc-title">R’s naïve early life</div>
+      <div class="bc-by">by Rex Li</div>
+      <div class="bc-ctrl">
+        <button class="bc-play" id="bcPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button>
+        <div class="bc-mid">
+          <div class="bc-now" id="bcNow">i should say i enjoy this existential crisis<span>00:00 / 03:53</span></div>
+          <div class="bc-bar" id="bcBar"><div class="bc-thumb" id="bcThumb"></div></div>
+        </div>
+        <button class="bc-skip" id="bcPrev" aria-label="Previous track"><svg viewBox="0 0 30 18"><rect x="0" y="1" width="3" height="16"/><path d="M16 1v16L3 9zM29 1v16L16 9z"/></svg></button>
+        <button class="bc-skip" id="bcNext" aria-label="Next track"><svg viewBox="0 0 30 18"><path d="M1 1v16l13-8zM14 1v16l13-8z"/><rect x="27" y="1" width="3" height="16"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <ol class="bc-list" id="bcList">
+    <li data-src="/music/media/existential-crisis.m4a"><span class="n">1.</span><span class="t">i should say i enjoy this existential crisis</span><span class="d">03:53</span></li>
+    <li data-src="/music/media/break.m4a"><span class="n">2.</span><span class="t">break</span><span class="d">01:55</span></li>
+    <li data-src="/music/media/get-lost.m4a"><span class="n">3.</span><span class="t">get lost</span><span class="d">03:29</span></li>
+    <li data-src="/music/media/well-farewell.m4a"><span class="n">4.</span><span class="t">well, farewell</span><span class="d">04:09</span></li>
+  </ol>
+  <audio id="bcAudio" preload="metadata"></audio>
+</div>
+<p>R’s naïve early life — mixtape, 2021–26. Written, arranged and produced by Rex Li.</p>
+
+<script>
+(() => {
+  const a = document.getElementById("bcAudio"), items = [...document.querySelectorAll("#bcList li")];
+  const play = document.getElementById("bcPlay"), now = document.getElementById("bcNow");
+  const bar = document.getElementById("bcBar"), thumb = document.getElementById("bcThumb");
+  const prev = document.getElementById("bcPrev"), next = document.getElementById("bcNext");
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18"/><rect x="14" y="3" width="6" height="18"/></svg>';
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  let i = 0;
+  function load(k, autoplay) {
+    i = k; a.src = items[k].dataset.src;
+    items.forEach((li, j) => li.classList.toggle("on", j === k));
+    prev.disabled = k === 0; next.disabled = k === items.length - 1;
+    render(); if (autoplay) a.play();
+  }
+  function render() {
+    const d = a.duration || 0, t = a.currentTime || 0;
+    now.innerHTML = "";
+    now.append(items[i].querySelector(".t").textContent);
+    const sp = document.createElement("span");
+    sp.textContent = fmt(t) + " / " + (d ? fmt(d) : items[i].querySelector(".d").textContent);
+    now.append(sp);
+    thumb.style.left = (d ? (t / d) * (bar.clientWidth - 32) : 0) + "px";
+  }
+  play.onclick = () => a.paused ? a.play() : a.pause();
+  a.onplay = () => { play.innerHTML = PAUSE; play.setAttribute("aria-label", "Pause"); };
+  a.onpause = () => { play.innerHTML = PLAY; play.setAttribute("aria-label", "Play"); };
+  a.ontimeupdate = a.onloadedmetadata = render;
+  a.onended = () => { if (i < items.length - 1) load(i + 1, true); };
+  prev.onclick = () => load(i - 1, true);
+  next.onclick = () => load(i + 1, true);
+  items.forEach((li, k) => li.onclick = () => k === i ? (a.paused ? a.play() : a.pause()) : load(k, true));
+  bar.onclick = e => { const r = bar.getBoundingClientRect(); if (a.duration) a.currentTime = ((e.clientX - r.left) / r.width) * a.duration; };
+  window.addEventListener("resize", render);
+  load(0, false);
+})();
+</script>
+
+
+
+
+  </div>
+
+  <footer class="project-page-main">
+  <hr>
+  <div class="project-page-footer">
+
+    <p>Title: R’s naïve early life</p>
+
+
+
+
+  
+    <p>Date: 2021–2026</p>
+  
+  </div>
+</footer>
+
+      </div>
+    </main>
+    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+    <script>
+      // Flickity measures height before photos load; re-measure once each photo arrives.
+      (function () {
+        function fit(el) { var f = window.Flickity && Flickity.data(el); if (f) f.resize(); }
+        document.querySelectorAll(".gallery img").forEach(function (img) {
+          if (!img.complete) img.addEventListener("load", function () { fit(img.closest(".gallery")); });
+        });
+        window.addEventListener("load", function () { document.querySelectorAll(".js-flickity").forEach(fit); });
+      })();
+    </script>
+  </body>
+</html>

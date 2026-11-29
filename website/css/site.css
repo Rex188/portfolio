@@ -1,0 +1,10 @@
+/* Rex's additions on top of Ian's CSS (the build re-copies Ian's files, so changes live here). */
+
+/* Galleries: each slide keeps its own height (adaptiveHeight); tall photos are capped and centred. */
+.gallery .flickity-viewport { transition: height 0.2s; }
+.gallery img { width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; }
+
+/* About > History: one item per line, a gap between items and a larger gap between years */
+dl.timeline dd.history-items { margin-bottom: 1.4rem; }
+dl.timeline dd.history-items p { margin: 0 0 0.7rem; }
+dl.timeline dd.history-items p:last-child { margin-bottom: 0; }

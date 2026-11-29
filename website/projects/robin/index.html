@@ -4,44 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robin — Rex Li</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nav.css?v=3">
+<script type="module" src="/assets/main.js?v=2" defer></script>
 <style>
 /* VOICE: a wall with pictures on it — the page says almost nothing, the cards say the rest.
    IDEA: Eito's Mirror page: dark page, light 16:9 cards stacked like exported slides.
    PICTURE: video, then four cards; each card is one idea, laid out like a small poster.
-   COLOUR and TYPE: deep navy page, pale grey cards, near-black card text, one red for arrows. Montserrat bold in cards, Inter for the page line.
+   COLOUR and TYPE: deep navy page, pale grey cards, near-black card text, one red for arrows. "Inconsolata",monospace bold in cards, "Inconsolata",monospace for the page line.
    LAYOUT: one 920px column; cards same width as video, even gaps, no text between them. */
 :root{--page:#21253a;--pageink:#eef0f6;--pagemute:#a9aec4;--card:#efefef;--ink:#151515;--mute:#666;--line:#d6d6d6;--ph:#e2e2e2;--sig:#d62b1f;--todo:#fff1c7;--todoink:#7a5a00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--pageink);font:16px/1.55 "Inconsolata",monospace;overflow-x:clip}
 .wrap{max-width:920px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
-h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18px;border-bottom:2px solid var(--pageink);display:inline-block;padding-right:clamp(40px,12vw,160px)}
-.home{display:inline-block;margin:0 0 28px;color:var(--pagemute);text-decoration:none;font-size:14px}.home:hover{color:var(--pageink)}
+h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bottom:18px;border-bottom:2px solid var(--pageink);display:inline-block;padding-right:clamp(40px,12vw,160px)}
+.home{display:inline-block;margin:0 0 28px;color:var(--pagemute);text-decoration:none;font-size:17.5px}.home:hover{color:var(--pageink)}
 .lede{margin:22px 0 0;color:var(--pageink);text-wrap:balance}
 @media (max-width:640px){.lede .lb{display:none}}
-.video{margin-top:32px;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:var(--pagemute);font-size:14px;text-decoration:none}
+.video{margin-top:32px;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:var(--pagemute);font-size:17.5px;text-decoration:none}
 .video .play{width:clamp(56px,8vw,84px);aspect-ratio:1;border-radius:50%;border:2px solid var(--pageink);color:var(--pageink);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,3vw,30px);padding-left:.15em;transition:transform .2s}
 .video iframe{width:100%;height:100%;border:0;display:block}
 
-.card{background:var(--card);color:var(--ink);margin-top:32px;aspect-ratio:16/9;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,48px);display:flex;flex-direction:column;font-family:Montserrat,Inter,sans-serif}
-.card h2{font:700 clamp(20px,3vw,32px)/1.1 Montserrat,sans-serif;margin:0 0 clamp(12px,2vw,22px)}
-.card p,.card li,.card td{font-size:clamp(11px,1.45vw,15px);line-height:1.4;font-weight:500}
+.card{background:var(--card);color:var(--ink);margin-top:32px;aspect-ratio:16/9;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,48px);display:flex;flex-direction:column;font-family:"Inconsolata",monospace}
+.card h2{font:700 clamp(20px,3vw,32px)/1.1 "Inconsolata",monospace;margin:0 0 clamp(12px,2vw,22px)}
+.card p,.card li,.card td{font-size:clamp(13.75px,1.81vw,18.75px);line-height:1.4;font-weight:500}
 .body{flex:1;display:grid;gap:clamp(10px,2vw,24px)}
-.ph{background:var(--ph);border:1px dashed #b9b9b9;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font:500 clamp(10px,1.2vw,13px)/1.3 Inter,sans-serif;padding:6px}
+.ph{background:var(--ph);border:1px dashed #b9b9b9;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font:500 clamp(12.5px,1.5vw,16.25px)/1.3 "Inconsolata",monospace;padding:6px}
 .todo{background:var(--todo);color:var(--todoink);padding:0 5px;border-radius:2px}
 
 /* Process */
 .card.tall{aspect-ratio:auto}
 .card{position:relative}
-.pg{position:absolute;top:clamp(14px,2.6vw,30px);right:clamp(18px,4vw,48px);font:500 clamp(11px,1.3vw,14px)/1 Montserrat,sans-serif;color:var(--mute);letter-spacing:.04em}
+.pg{position:absolute;top:clamp(14px,2.6vw,30px);right:clamp(18px,4vw,48px);font:500 clamp(13.75px,1.62vw,17.5px)/1 "Inconsolata",monospace;color:var(--mute);letter-spacing:.04em}
 .mot b{font-weight:700}
 .repo{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}.repo span{color:var(--mute)}.repo a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--sig)}.repo a b{color:var(--sig)}.repo a:hover{color:var(--sig)}
 .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px) clamp(16px,3vw,32px);align-items:start}
 .flow figure{margin:0}
-.flow h3{font:700 clamp(15px,1.9vw,20px)/1.2 Montserrat;margin:0 0 8px;display:flex;align-items:baseline;gap:10px}
+.flow h3{font:700 clamp(15px,1.9vw,20px)/1.2 "Inconsolata",monospace;margin:0 0 8px;display:flex;align-items:baseline;gap:10px}
 .flow .n{color:var(--sig)}
 .flow img{width:100%;height:auto;display:block;background:#000}
-.flow figcaption{font-size:clamp(12px,1.4vw,14px);color:var(--mute);margin-top:6px}
+.flow figcaption{font-size:clamp(15px,1.75vw,17.5px);color:var(--mute);margin-top:6px}
 @media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}}
 
 /* Mapping */
@@ -56,16 +58,16 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 
 /* Iteration */
 .it{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-.talk{font-family:'EB Garamond',Georgia,serif}
-.talk .persons{margin:0;font:400 clamp(10px,1.25vw,13px)/1.3 'EB Garamond',serif;font-variant:small-caps;color:var(--mute)}
+.talk{font-family:"Inconsolata",monospace}
+.talk .persons{margin:0;font:400 clamp(12.5px,1.56vw,16.25px)/1.3 "Inconsolata",monospace;font-variant:small-caps;color:var(--mute)}
 .talk .persons b{font-weight:600;color:var(--ink)}
-.talk .scene{margin:2px 0 clamp(8px,1.4vw,14px);font:italic 400 clamp(10px,1.25vw,13px)/1.3 'EB Garamond',serif;color:var(--mute)}
+.talk .scene{margin:2px 0 clamp(8px,1.4vw,14px);font:italic 400 clamp(12.5px,1.56vw,16.25px)/1.3 "Inconsolata",monospace;color:var(--mute)}
 .dl{position:relative;margin-left:clamp(16px,2.4vw,26px);padding-left:clamp(10px,1.4vw,14px);border-left:1px solid var(--line)}
-.card .dl p{position:relative;margin:0 0 clamp(4px,.8vw,8px);font:400 clamp(12px,1.6vw,17px)/1.32 'EB Garamond',Georgia,serif;padding-left:1.1em;text-indent:-1.1em}
-.dl p i{position:absolute;left:calc(-1 * clamp(26px,3.8vw,40px));top:.25em;text-indent:0;font:400 clamp(8px,.9vw,10px) 'EB Garamond',serif;color:#999;font-style:normal}
+.card .dl p{position:relative;margin:0 0 clamp(4px,.8vw,8px);font:400 clamp(15px,2vw,21.25px)/1.32 "Inconsolata",monospace;padding-left:1.1em;text-indent:-1.1em}
+.dl p i{position:absolute;left:calc(-1 * clamp(26px,3.8vw,40px));top:.25em;text-indent:0;font:400 clamp(10px,1.12vw,12.5px) "Inconsolata",monospace;color:#999;font-style:normal}
 .dl b{font-variant:small-caps;font-weight:600;letter-spacing:.03em;margin-right:.35em}
 .dl .aside b{color:var(--mute)}
-.chg{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-family:Montserrat,Inter,sans-serif!important;font-style:normal!important;font-variant:normal!important}
+.chg{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-family:"Inconsolata",monospace!important;font-style:normal!important;font-variant:normal!important}
 .chg span{color:var(--sig);font-weight:700}
 .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .pics .ph{aspect-ratio:3/4}
@@ -77,7 +79,7 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 .res .perf .ptitle{grid-column:1/-1;margin:0;color:var(--ink);font-weight:700;text-align:left}
 .res .perf .ptitle span{font-weight:500;color:var(--mute)}
 .res .perf figure{margin:0}
-.res .perf figcaption{margin-top:4px;color:var(--mute);font-size:clamp(11px,1.3vw,14px)}
+.res .perf figcaption{margin-top:4px;color:var(--mute);font-size:clamp(13.75px,1.62vw,17.5px)}
 .res .main .ph,.res .main img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .res .side .img{aspect-ratio:auto;height:auto}
 .res p{margin:4px 0 0;text-align:left;color:var(--mute)}
@@ -87,7 +89,7 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 /* Purpose */
 .pur .ph,.pur .todo{display:block;padding:14px}
 .mot{display:block;max-width:62ch}
-.mot p,.mot li{font-size:clamp(13px,1.6vw,17px)!important;line-height:1.55!important}
+.mot p,.mot li{font-size:clamp(16.25px,2vw,21.25px)!important;line-height:1.55!important}
 .mot p{margin:0 0 12px}
 .mot ol{margin:0 0 14px;padding-left:1.4em}
 .mot li{margin:0 0 4px}
@@ -97,15 +99,15 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
 .r3d{position:relative;height:100%;min-height:0}
 .r3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .r3d svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.lab{position:absolute;left:0;top:0;transition:opacity .25s;font:500 clamp(9px,1.1vw,12.5px)/1.2 Montserrat,sans-serif;white-space:nowrap;pointer-events:none}
+.lab{position:absolute;left:0;top:0;transition:opacity .25s;font:500 clamp(11.25px,1.38vw,15.62px)/1.2 "Inconsolata",monospace;white-space:nowrap;pointer-events:none}
 .lab b{font-weight:700}
-.face{position:absolute;left:0;top:44%;font:700 clamp(9px,1.1vw,12px) Montserrat,sans-serif;color:#999}
-.r3hint{position:absolute;right:0;bottom:-4px;margin:0;font:500 10px Inter,sans-serif!important;color:#999}
+.face{position:absolute;left:0;top:44%;font:700 clamp(11.25px,1.38vw,15px) "Inconsolata",monospace;color:#999}
+.r3hint{position:absolute;right:0;bottom:-4px;margin:0;font:500 12.5px "Inconsolata",monospace!important;color:#999}
 .img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000;display:block}
 .img.res{aspect-ratio:auto;height:auto}.img.fit{object-fit:contain;background:#2b2b2b}
 .img.wide{aspect-ratio:16/10;object-fit:cover}
 .pics2{display:grid;gap:8px}
-.pics2 figure{margin:0}.cap{font-size:clamp(10px,1.2vw,13px);color:#666;margin-top:3px}
+.pics2 figure{margin:0}.cap{font-size:clamp(12.5px,1.5vw,16.25px);color:#666;margin-top:3px}
 .pics2 .pics .ph{aspect-ratio:2/1}
 .pics3{display:grid;grid-template-columns:minmax(0,1.125fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:8px}
 .pics3 img{display:block;width:100%;object-fit:cover;background:#000}
@@ -117,7 +119,7 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
  .card:has(.r3d){aspect-ratio:4/3}
  .card{aspect-ratio:auto}
  .map,.it{grid-template-columns:minmax(0,1fr)}
- .card p,.card li,.card td{font-size:13px}
+ .card p,.card li,.card td{font-size:16.25px}
 }
 @page{size:A4 landscape;margin:10mm}
 @media print{
@@ -129,10 +131,50 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 Inter,sans-serif;margin:0;padding-bottom:18
  .video{height:120mm;aspect-ratio:auto}
 }
 </style>
+<style>:root[data-theme]{--page:var(--bg);--pageink:var(--text);--pagemute:color-mix(in srgb,var(--text) 55%,var(--bg));--card:var(--bg);--ink:var(--text);--mute:color-mix(in srgb,var(--text) 60%,var(--bg));--line:color-mix(in srgb,var(--text) 15%,var(--bg));--ph:color-mix(in srgb,var(--text) 8%,var(--bg))}.card{border-top:1px solid var(--line)}.mot,.lede{max-width:none}@media(min-width:641px){.it{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}</style>
 </head>
 <body>
+<header class="site-header">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <div class="title-container">
+            <a href="/" class="nav-brand">rexli</a>
+            <a href="/about" class="nav-link">about</a>
+            <button
+            id="darkModeToggle"
+            aria-pressed="false"
+            class="dark-toggle"
+            >
+              light
+            </button>
+          </div>
+
+          <div class="nav-container">
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-nav"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div id="site-nav" class="nav-links">
+                <a class="nav-link" data-filter="projects">all</a>
+                <a class="nav-link" data-filter="research">research</a>
+                <a class="nav-link" data-filter="music">music</a>
+                <a class="nav-link" data-filter="leadership">leadership</a>
+                <a class="nav-link" data-filter="art">art</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
 <div class="wrap">
-<a class="home" href="/index.html#projects-section">← Rex Li</a><br>
+<br>
 
 <h1>Robin (2026)</h1>
 <p class="lede">A body-movement guided Max/MSP musical hardware based on ESP32 and Python.<br class="lb"> It provides aleatoric sonic feedback to the performer.</p>

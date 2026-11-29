@@ -1,0 +1,75 @@
+.site-main {
+  padding: 0rem;
+  padding-top: 1rem;
+  margin: 0 auto;
+}
+
+.site-main h1 {
+  margin-top: 0;
+  font-size: var(--fs-2);
+  color: var(--text);
+}
+
+/* Max width container for page content */
+.main-container {
+  margin: 0 auto;
+  padding: 2rem;
+  max-width: var(--site-max-w);
+}
+
+
+/* Responsive stack on smaller screens */
+@media (max-width: 800px) {
+  .main-body {
+    flex-direction: column;
+  }
+
+  .main-text,
+  .main-grid {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .right {
+    grid-column: 1 / 2;
+  }
+}
+
+/* Image row helper */
+.image-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-l);
+  justify-content: flex-start;
+}
+
+.image-row img {
+  max-width: 100%;
+  flex: 1 1 200px;
+}
+
+.gallery-container {
+  max-width: var(--project-title-width);
+  margin: 1rem auto;
+  padding-bottom: 2rem;
+}
+
+.gallery {
+  background: var(--bg);
+}
+
+.gallery-cell {
+  width: 100%;
+  margin-right: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}

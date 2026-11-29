@@ -1,0 +1,304 @@
+/* Top navbar */
+.site-header {
+  background-color: var(--bg);
+}
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 90%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 60%, transparent) 65%,
+    transparent 100%
+  );
+  
+  /*backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px); /* for Safari support */*/
+}
+
+.top-nav a:hover {
+  color: rgba(127,127,127,1);
+}
+
+.top-nav-inner {
+  max-width: var(--site-max-w);
+  display: flex;
+  margin: 0 auto;
+
+  align-items: baseline;
+
+  padding: 0.2rem 2rem 0.5rem 2rem;
+  color: var(--text);
+}
+
+.title-container {
+  display: flex;
+  gap: var(--gap-m);
+  margin-right: auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.top-nav a {
+  color: inherit;
+}
+
+.nav-brand {
+  font-size: var(--fs-2);
+  color: var(--nav-link);
+  font-weight: bold;
+}
+
+.nav-container {
+  display: flex;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--gap-m);
+}
+
+.nav-link {
+  font-size: var(--fs-2);
+  color: var(--nav-link);
+  text-decoration: none;
+  gap: var(--gap-m);
+}
+
+.nav-link.is-active {
+  text-decoration: underline;
+}
+
+/* Project grid layout */
+.project-list{
+  max-width: min(var(--site-max-w), 100vw - 0rem);
+  margin: 0 auto;
+  padding-top: 0.rem;
+  padding-right: 0rem;
+  padding-bottom: 0.5rem;
+  padding-left: 0rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 1.5rem;
+  margin-top: 0rem;
+  align-items: start;
+}
+
+.project-row {
+  padding-bottom: 1rem;
+  overflow-x: clip;
+  --sections: 8;
+  --available: min(1100px, calc(100vw - 20rem)); /* or 100% if that's what you want */
+  --stepW: calc(var(--available) / var(--sections));
+  --safeOffset: calc(clamp(0, var(--rowOffset, 0), 7) * var(--stepW));
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.project-row.is-dim {
+  opacity: 0.15;
+}
+
+.project-meta {
+  display: flex;
+  gap: var(--gap-l);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto; /* title can shrink + wrap, desc stays to the right */
+  align-items: baseline;
+}
+
+.project-title {
+  font-size: var(--fs-2);
+  transform: translateX(var(--safeOffset));
+  display: block;          /* make wrapping predictable */
+  min-width: 0;            /* critical for grid/flex wrapping */
+  overflow-wrap: anywhere; /* allows wrap even on long words/URLs */
+}
+
+.project-desc {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.75;
+  text-align: right;
+  margin-left: auto;
+  font-size: var(--fs-2);
+}
+
+.project-thumbs {
+  display: flex;
+  gap: var(--gap-s);
+  flex-wrap: wrap;
+  transform: translateX(var(--safeOffset));
+}
+
+.project-thumbs img {
+  height: auto;
+  width: var(--thumb-w);
+  display: block;
+}
+
+
+/* Dark mode button */
+.dark-toggle {
+  background: transparent;
+  color: var(--fg);
+  font: var(--font);
+  font-size: var(--fs-2);
+  padding: 0rem;
+}
+
+.dark-toggle:hover {
+  color: var(--fg);
+}
+
+.dark-toggle[aria-pressed="true"] {
+  color: var(--fg);
+}
+
+/* hamburger button (hidden on desktop) */
+button {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--fs-2);
+  background-color: transparent;
+  color: var(--fg);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+button:hover {
+  background-color: #transparent;
+}
+
+/* Dropdown */
+.nav-dropdown { 
+  position: relative; 
+  display: inline-block;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  display: none;
+  z-index: 1000;
+}
+
+.nav-dropdown-menu.is-open { display: block; }
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 5px 0;
+  background: currentColor;
+}
+
+/* mobile header */
+@media (max-width: 800px) {
+  .main-body { gap: 2rem; }          /* reduce the 10rem mobile gap */
+  .main-text { flex: 1 1 auto; }     /* don’t force 400px behavior */
+  .top-nav {
+    align-items: center;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;             /* collapsed by default */
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 0.75rem 3.5rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-left: 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    z-index: 1000;
+  }
+
+  .site-header {
+    position: relative;           /* so the dropdown anchors correctly */
+  }
+
+  .nav-links.is-open {
+    display: flex;
+    background: color-mix(in srgb, var(--bg) 90%, transparent)
+/*    background: rgba(255,255,255,.9);*/
+  }
+
+  .project-row{
+    --safeOffset: 0px;
+    content-visibility: auto;
+    contain-intrinsic-size: 300px;
+  }
+
+  .project-meta{
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .project-desc{
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    margin-left: 0;
+    text-align: left;
+    opacity: 0.8;
+  }
+
+  .project-thumbs img{
+    width: 72px; /* optional: slightly smaller on mobile */
+  }
+}
+
+figure.wp-image{
+  margin: 1rem auto;
+  text-align: center;
+}
+
+figure.wp-image {
+  max-width: 600px;
+  width: 100%;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+figure.wp-image figcaption {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.iframe-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 16 / 9;
+}
+
+.iframe-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
