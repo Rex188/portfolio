@@ -105,6 +105,27 @@ body.home.zp-open { overflow: hidden; }
 .hs-dcap b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.05rem, 1.6vw, 1.5rem); letter-spacing: -.03em; line-height: 1.05; }
 .hs-dcap em { display: block; font-style: normal; font-family: var(--font); font-weight: 400; letter-spacing: 0; font-size: clamp(.85rem, 1.05vw, 1.05rem); line-height: 1.35; margin-top: .4rem; color: color-mix(in srgb, var(--text) 60%, transparent); }
 .hs-diagram .dg-s { stroke-width: 3; }
+/* the portfolio motivation: diagrams on the left, the paragraph on the right. Hovering a diagram
+   hands the right side to that project's photos. */
+.hs-subs--diagrams { grid-template-columns: auto minmax(0, 30rem); justify-content: space-between; column-gap: clamp(2rem, 5vw, 6rem); max-width: none; right: var(--pad); }
+.hs-subs--diagrams .hs-lede { grid-column: 1 / -1; }
+.hs-subs--diagrams .hs-diagram { grid-column: 1; }
+.hs-subs--diagrams .hs-diagram:nth-of-type(1) { grid-row: 2; }
+.hs-subs--diagrams .hs-diagram:nth-of-type(2) { grid-row: 3; }
+.hs-subs--diagrams .hs-diagram:nth-of-type(3) { grid-row: 4; }
+.hs-motive {
+  grid-column: 2; grid-row: 2 / span 3; align-self: center; margin: 0;
+  font-family: var(--font); font-weight: 400; font-size: clamp(.95rem, 1.15vw, 1.15rem); line-height: 1.55; letter-spacing: 0;
+  color: color-mix(in srgb, var(--text) 82%, transparent);
+  transition: opacity .3s ease;
+}
+.hs-motive p { margin: 0; }
+.hs-tags { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.hs-tags li {
+  font: 500 .8rem/1 var(--mono, "IBM Plex Mono", ui-monospace, monospace); letter-spacing: -.02em;
+  color: var(--text); padding: .4em .8em; border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: 999px;
+}
+.hs-subs--diagrams:has(.hs-diagram:hover, .hs-diagram:focus-visible) .hs-motive { opacity: 0; }
 
 /* ---------- expanded: the hovered quadrant takes the whole page ---------- */
 @media (hover: hover) and (min-width: 801px) {
@@ -177,10 +198,14 @@ svg.dg { display: block; width: 100%; height: auto; overflow: visible; }
   .hs-mask > * { transform: none !important; }
   .hs-previews { display: none; }
   .hs-lede { font-size: 1.05rem; }
-  .hs-subs--diagrams { max-width: none; }
+  .hs-subs--diagrams { max-width: none; grid-template-columns: 1fr; right: auto; }
+  .hs-subs--diagrams .hs-diagram, .hs-motive { grid-column: auto !important; grid-row: auto !important; }
+  .hs-motive { font-size: .95rem; margin-bottom: 1rem; }
   .hs-diagram { grid-template-columns: 1fr; gap: .4rem; margin-bottom: 1rem; }
   .hs-dsvg { width: min(100%, 280px); }
 }
+/* touch tablets keep the fixed-height 2x2 grid, where the paragraph would be clipped */
+@media (hover: none) and (min-width: 801px) { .hs-motive { display: none; } }
 @media (max-width: 800px) {
   .home-sections { grid-template-columns: 1fr; grid-template-rows: none; height: auto; min-height: 0; }
   .hs-card { min-height: 0; padding: 3.2rem 1rem 2rem; border-width: 0 0 1px 0 !important; }

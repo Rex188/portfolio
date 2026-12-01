@@ -166,6 +166,11 @@ document.querySelectorAll(".hs-card").forEach(card => {
     if (el.classList.contains("hs-pv")) return;
     el.addEventListener("mouseenter", () => show(el.dataset.pv));
     el.addEventListener("focus", () => show(el.dataset.pv));
+    // Music Tech: the motivation paragraph shares the right side, so give it back when the pointer leaves a diagram
+    if (el.classList.contains("hs-diagram")) {
+      el.addEventListener("mouseleave", () => show(null));
+      el.addEventListener("blur", () => show(null));
+    }
   });
   card.addEventListener("mouseleave", () => show(null));
   card.addEventListener("focusout", e => { if (!card.contains(e.relatedTarget)) show(null); });
