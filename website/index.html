@@ -4,907 +4,352 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>rexli</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styles.css?v=3">
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=4">
+    <link rel="stylesheet" href="/css/home.css?v=1">
     <script type="module" src="/assets/main.js?v=3" defer></script>
+    <script type="module" src="/assets/home.js?v=1" defer></script>
   </head>
 
-  <body>
+  <body class="home">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path class="dg-ah" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <symbol id="i-person" viewBox="0 0 80 80"><circle class="dg-s" cx="40" cy="22" r="13"/><path class="dg-s" d="M16 74 Q16 44 40 44 Q64 44 64 74 Z"/></symbol>
+    <symbol id="i-machine" viewBox="0 0 80 80"><rect class="dg-s" x="8" y="10" width="64" height="48" rx="8"/><rect class="dg-s" x="18" y="20" width="44" height="28" rx="3"/><path class="dg-s" d="M40 58 V70 M26 72 H54"/></symbol>
+    <symbol id="i-env" viewBox="0 0 80 80"><circle class="dg-s" cx="60" cy="18" r="8"/><path class="dg-s" d="M4 70 L28 32 L44 54 L54 42 L76 70 Z"/><path class="dg-s" d="M6 18 q6 -6 12 0 t12 0"/></symbol>
+  </defs>
+</svg>
     <header class="site-header">
       <nav class="top-nav">
         <div class="top-nav-inner">
           <div class="title-container">
             <a href="/" class="nav-brand">rexli</a>
             <a href="/about" class="nav-link">about</a>
-            <button
-            id="darkModeToggle"
-            aria-pressed="false"
-            class="dark-toggle"
-            >
-              light
-            </button>
+            <button id="darkModeToggle" aria-pressed="false" class="dark-toggle">light</button>
           </div>
-
           <div class="nav-container">
-            <button
-              class="nav-toggle"
-              type="button"
-              aria-label="Menu"
-              aria-controls="site-nav"
-              aria-expanded="false"
-            >
-              <span class="nav-toggle-bar"></span>
-              <span class="nav-toggle-bar"></span>
-              <span class="nav-toggle-bar"></span>
+            <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+              <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
             </button>
-
-            <div id="site-nav" class="nav-links">
-                <a class="nav-link" data-filter="projects">all</a>
-                <a class="nav-link" data-filter="research">research</a>
-                <a class="nav-link" data-filter="music">music</a>
-                <a class="nav-link" data-filter="leadership">leadership</a>
-                <a class="nav-link" data-filter="art">art</a>
-            </div>
+            <div id="site-nav" class="nav-links"><a class="nav-link home-nav" href="#music-tech">music tech</a><a class="nav-link home-nav" href="#music">music</a><a class="nav-link home-nav" href="#leadership">leadership</a><a class="nav-link home-nav" href="#arts">arts &amp; life</a><a class="nav-link home-nav" href="/index-list.html">all</a></div>
           </div>
         </div>
       </nav>
     </header>
 
-
     <main class="site-main">
       <div class="main-container">
-
-
-<div class="project-list">
-  
-    <section
-      class="project-row"
-      data-tags="projects,music,research"
-      style="--rowOffset: 0;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/robin/?v=3">
-          Robin
-        </a>
-        <div class="project-desc">
-          instrument
+        <div class="home-sections">
+      <article class="hs-card" data-section="music-tech">
+        <button type="button" class="hs-cover" data-open="music-tech" aria-label="Open Music Tech"></button>
+        <div class="hs-meta"><span class="hs-meta-name">Music Tech</span></div>
+        <div class="hs-previews" aria-hidden="true"><div class="hs-pv" data-pv="music-tech/robin"><img src="/img/robin-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/robin-1-360.jpeg" alt="" loading="lazy" style="--k:1"></div><div class="hs-pv" data-pv="music-tech/machine"><img src="/img/machine-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/machine-1-360.jpeg" alt="" loading="lazy" style="--k:1"></div><div class="hs-pv" data-pv="music-tech/listener"><img src="/img/listener-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/listener-1-360.jpeg" alt="" loading="lazy" style="--k:1"></div></div>
+        <h2 class="hs-title">Music Tech</h2>
+        <div class="hs-subs hs-subs--diagrams"><p class="hs-lede"><span class="hs-mask"><span>3 modes of communication, embodied in music tech</span></span></p><a class="hs-sub hs-diagram" style="--i:1" data-pv="music-tech/robin" href="/projects/robin/?v=3" title="Robin"><span class="hs-mask hs-dcap"><span><b>Robin</b><em>a gesture instrument that talks back</em></span></span><span class="hs-mask hs-dsvg"><svg class="dg" viewBox="-34 0 368 112" role="img" aria-label="Robin: human ⇄ machine">
+      <use href="#i-person" x="30" y="10" width="72" height="72"/>
+      <use href="#i-machine" x="198" y="10" width="72" height="72"/>
+      <line class="dg-s" x1="112" y1="38" x2="188" y2="38" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="188" y1="56" x2="112" y2="56" marker-end="url(#ah)"/>
+      <text class="dg-lbl" x="66" y="104">human</text>
+      <text class="dg-lbl" x="234" y="104">machine</text>
+    </svg></span></a><a class="hs-sub hs-diagram" style="--i:2" data-pv="music-tech/machine" href="/projects/machine/?v=3" title="A Machine for Misunderstanding"><span class="hs-mask hs-dcap"><span><b>A Machine for Misunderstanding</b><em>two people, one sonified channel</em></span></span><span class="hs-mask hs-dsvg"><svg class="dg" viewBox="-34 0 368 112" role="img" aria-label="A Machine for Misunderstanding: human ⇄ machine ⇄ human">
+      <use href="#i-person" x="0" y="14" width="64" height="64"/>
+      <use href="#i-machine" x="118" y="14" width="64" height="64"/>
+      <use href="#i-person" x="236" y="14" width="64" height="64"/>
+      <line class="dg-s" x1="70" y1="38" x2="112" y2="38" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="112" y1="56" x2="70" y2="56" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="188" y1="38" x2="230" y2="38" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="230" y1="56" x2="188" y2="56" marker-end="url(#ah)"/>
+      <text class="dg-lbl" x="32" y="104">human</text>
+      <text class="dg-lbl" x="150" y="104">machine</text>
+      <text class="dg-lbl" x="268" y="104">human</text>
+    </svg></span></a><a class="hs-sub hs-diagram" style="--i:3" data-pv="music-tech/listener" href="/projects/listener/?v=3" title="Listener"><span class="hs-mask hs-dcap"><span><b>Listener</b><em>a patch that listens to Nanjing</em></span></span><span class="hs-mask hs-dsvg"><svg class="dg" viewBox="-34 0 368 112" role="img" aria-label="Listener: environment → machine → human">
+      <use href="#i-env" x="0" y="14" width="64" height="64"/>
+      <use href="#i-machine" x="118" y="14" width="64" height="64"/>
+      <use href="#i-person" x="236" y="14" width="64" height="64"/>
+      <line class="dg-s" x1="70" y1="47" x2="112" y2="47" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="188" y1="47" x2="230" y2="47" marker-end="url(#ah)"/>
+      <text class="dg-lbl" x="32" y="104">environment</text>
+      <text class="dg-lbl" x="150" y="104">machine</text>
+      <text class="dg-lbl" x="268" y="104">human</text>
+    </svg></span></a></div>
+      </article>
+      <article class="hs-card" data-section="music">
+        <button type="button" class="hs-cover" data-open="music" aria-label="Open Music"></button>
+        <div class="hs-meta"><span class="hs-meta-name">Music</span></div>
+        <div class="hs-previews" aria-hidden="true"><div class="hs-pv" data-pv="music/performance"><img src="/img/bass-drum-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/jiangsu-percussion-0-360.jpeg" alt="" loading="lazy" style="--k:1"><img src="/img/jiangsu-percussion-1-360.jpeg" alt="" loading="lazy" style="--k:2"></div><div class="hs-pv" data-pv="music/production"><img src="/img/rs-naive-early-life-0-360.jpeg" alt="" loading="lazy" style="--k:0"></div></div>
+        <h2 class="hs-title">Music</h2>
+        <div class="hs-subs"><button type="button" class="hs-sub" style="--i:0" data-pv="music/performance" data-open="music/performance"><span class="hs-mask"><span class="hs-sub-label">Performance</span></span></button><button type="button" class="hs-sub" style="--i:1" data-pv="music/production" data-open="music/production"><span class="hs-mask"><span class="hs-sub-label">Production</span></span></button></div>
+      </article>
+      <article class="hs-card" data-section="leadership">
+        <button type="button" class="hs-cover" data-open="leadership" aria-label="Open International Community Leadership"></button>
+        <div class="hs-meta"><span class="hs-meta-name">International Community Leadership</span></div>
+        <div class="hs-previews" aria-hidden="true"><div class="hs-pv" data-pv="leadership/campus"><img src="/img/student-union-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/school-press-0-360.jpeg" alt="" loading="lazy" style="--k:1"><img src="/img/school-press-1-360.jpeg" alt="" loading="lazy" style="--k:2"></div><div class="hs-pv" data-pv="leadership/global"><img src="/img/ricci-scholars-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/ricci-scholars-1-360.jpeg" alt="" loading="lazy" style="--k:1"><img src="/img/feiyue-plan-0-360.jpeg" alt="" loading="lazy" style="--k:2"></div></div>
+        <h2 class="hs-title">International Community Leadership</h2>
+        <div class="hs-subs"><button type="button" class="hs-sub" style="--i:0" data-pv="leadership/campus" data-open="leadership/campus"><span class="hs-mask"><span class="hs-sub-label">School Community</span></span></button><button type="button" class="hs-sub" style="--i:1" data-pv="leadership/global" data-open="leadership/global"><span class="hs-mask"><span class="hs-sub-label">Global Programs &amp; Research</span></span></button></div>
+      </article>
+      <article class="hs-card" data-section="arts">
+        <button type="button" class="hs-cover" data-open="arts" aria-label="Open Arts &amp; Life"></button>
+        <div class="hs-meta"><span class="hs-meta-name">Arts &amp; Life</span></div>
+        <div class="hs-previews" aria-hidden="true"><div class="hs-pv" data-pv="arts/literature"><img src="/img/daojie-collection-0-360.jpeg" alt="" loading="lazy" style="--k:0"></div><div class="hs-pv" data-pv="arts/photography"><img src="/img/kamakura-0-360.jpeg" alt="" loading="lazy" style="--k:0"><img src="/img/kamakura-1-360.jpeg" alt="" loading="lazy" style="--k:1"><img src="/img/hungary-0-360.jpeg" alt="" loading="lazy" style="--k:2"></div></div>
+        <h2 class="hs-title">Arts &amp; Life</h2>
+        <div class="hs-subs"><button type="button" class="hs-sub" style="--i:0" data-pv="arts/literature" data-open="arts/literature"><span class="hs-mask"><span class="hs-sub-label">Literature</span></span></button><button type="button" class="hs-sub" style="--i:1" data-pv="arts/photography" data-open="arts/photography"><span class="hs-mask"><span class="hs-sub-label">Photography</span></span></button></div>
+      </article>
         </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/robin/?v=3">
-
-
-<picture>
-  <img src="/img/robin-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/robin/?v=3">
-
-
-<picture>
-  <img src="/img/robin-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research,music"
-      style="--rowOffset: 1;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/machine/?v=3">
-          A Machine for Misunderstanding
-        </a>
-        <div class="project-desc">
-          installation
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/machine/?v=3">
-
-
-<picture>
-  <img src="/img/machine-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/machine/?v=3">
-
-
-<picture>
-  <img src="/img/machine-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/machine/?v=3">
-
-
-<picture>
-  <img src="/img/machine-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research,music"
-      style="--rowOffset: 2;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/listener/?v=3">
-          Listener
-        </a>
-        <div class="project-desc">
-          sound map
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/listener/?v=3">
-
-
-<picture>
-  <img src="/img/listener-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/listener/?v=3">
-
-
-<picture>
-  <img src="/img/listener-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/listener/?v=3">
-
-
-<picture>
-  <img src="/img/listener-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/listener/?v=3">
-
-
-<picture>
-  <img src="/img/listener-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/listener/?v=3">
-
-
-<picture>
-  <img src="/img/listener-4-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research"
-      style="--rowOffset: 3;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/music-classifier/">
-          Multimodal Music Classifier
-        </a>
-        <div class="project-desc">
-          machine learning
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/music-classifier/">
-
-
-<picture>
-  <img src="/img/music-classifier-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research"
-      style="--rowOffset: 4;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/china-thinks-big/">
-          China Thinks Big
-        </a>
-        <div class="project-desc">
-          research forum
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/china-thinks-big/">
-
-
-<picture>
-  <img src="/img/china-thinks-big-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/china-thinks-big/">
-
-
-<picture>
-  <img src="/img/china-thinks-big-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research"
-      style="--rowOffset: 5;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/feiyue-plan/">
-          Feiyue Plan, Nanjing University
-        </a>
-        <div class="project-desc">
-          fieldwork
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/feiyue-plan/">
-
-
-<picture>
-  <img src="/img/feiyue-plan-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/feiyue-plan/">
-
-
-<picture>
-  <img src="/img/feiyue-plan-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/feiyue-plan/">
-
-
-<picture>
-  <img src="/img/feiyue-plan-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,art"
-      style="--rowOffset: 6;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/nyush-ima/">
-          NYU Shanghai IMA Summer
-        </a>
-        <div class="project-desc">
-          summer program
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/nyush-ima/">
-
-
-<picture>
-  <img src="/img/nyush-ima-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/nyush-ima/">
-
-
-<picture>
-  <img src="/img/nyush-ima-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/nyush-ima/">
-
-
-<picture>
-  <img src="/img/nyush-ima-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/nyush-ima/">
-
-
-<picture>
-  <img src="/img/nyush-ima-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/nyush-ima/">
-
-
-<picture>
-  <img src="/img/nyush-ima-4-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,leadership"
-      style="--rowOffset: 7;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/ricci-scholars/">
-          RICCI Scholars
-        </a>
-        <div class="project-desc">
-          exchange
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/ricci-scholars/">
-
-
-<picture>
-  <img src="/img/ricci-scholars-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/ricci-scholars/">
-
-
-<picture>
-  <img src="/img/ricci-scholars-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research"
-      style="--rowOffset: 6;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/contingency/">
-          A Structural Spectrum of Contingency
-        </a>
-        <div class="project-desc">
-          paper
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/contingency/">
-
-
-<picture>
-  <img src="/img/contingency-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/contingency/">
-
-
-<picture>
-  <img src="/img/contingency-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/contingency/">
-
-
-<picture>
-  <img src="/img/contingency-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,research"
-      style="--rowOffset: 5;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/discipline-without-a-subject/">
-          Discipline Without a Subject
-        </a>
-        <div class="project-desc">
-          paper
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/discipline-without-a-subject/">
-
-
-<picture>
-  <img src="/img/discipline-without-a-subject-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/discipline-without-a-subject/">
-
-
-<picture>
-  <img src="/img/discipline-without-a-subject-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/discipline-without-a-subject/">
-
-
-<picture>
-  <img src="/img/discipline-without-a-subject-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/discipline-without-a-subject/">
-
-
-<picture>
-  <img src="/img/discipline-without-a-subject-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,music"
-      style="--rowOffset: 4;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/bass-drum/">
-          Bass Drum Performance
-        </a>
-        <div class="project-desc">
-          performance
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/bass-drum/">
-
-
-<picture>
-  <img src="/img/bass-drum-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,music"
-      style="--rowOffset: 3;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/jiangsu-percussion/">
-          Jiangsu Percussion Contest
-        </a>
-        <div class="project-desc">
-          competition
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/jiangsu-percussion/">
-
-
-<picture>
-  <img src="/img/jiangsu-percussion-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/jiangsu-percussion/">
-
-
-<picture>
-  <img src="/img/jiangsu-percussion-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,music"
-      style="--rowOffset: 2;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/pas-percussion-week/">
-          PAS China Percussion Week
-        </a>
-        <div class="project-desc">
-          ensemble
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/pas-percussion-week/">
-
-
-<picture>
-  <img src="/img/pas-percussion-week-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/pas-percussion-week/">
-
-
-<picture>
-  <img src="/img/pas-percussion-week-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,music"
-      style="--rowOffset: 1;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/rs-naive-early-life/">
-          R’s naïve early life
-        </a>
-        <div class="project-desc">
-          mixtape
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/rs-naive-early-life/">
-
-
-<picture>
-  <img src="/img/rs-naive-early-life-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,leadership"
-      style="--rowOffset: 0;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/student-union/">
-          Student Union
-        </a>
-        <div class="project-desc">
-          arts minister
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/student-union/">
-
-
-<picture>
-  <img src="/img/student-union-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,leadership"
-      style="--rowOffset: 1;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/school-press/">
-          School Press
-        </a>
-        <div class="project-desc">
-          press agency
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/school-press/">
-
-
-<picture>
-  <img src="/img/school-press-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/school-press/">
-
-
-<picture>
-  <img src="/img/school-press-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/school-press/">
-
-
-<picture>
-  <img src="/img/school-press-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/school-press/">
-
-
-<picture>
-  <img src="/img/school-press-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/school-press/">
-
-
-<picture>
-  <img src="/img/school-press-4-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,art"
-      style="--rowOffset: 2;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/daojie-collection/">
-          Collected Writings of R.
-        </a>
-        <div class="project-desc">
-          writing
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/daojie-collection/">
-
-
-<picture>
-  <img src="/img/daojie-collection-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,art"
-      style="--rowOffset: 3;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/kamakura/">
-          Kamakura
-        </a>
-        <div class="project-desc">
-          photography
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/kamakura/">
-
-
-<picture>
-  <img src="/img/kamakura-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/kamakura/">
-
-
-<picture>
-  <img src="/img/kamakura-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/kamakura/">
-
-
-<picture>
-  <img src="/img/kamakura-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/kamakura/">
-
-
-<picture>
-  <img src="/img/kamakura-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/kamakura/">
-
-
-<picture>
-  <img src="/img/kamakura-4-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,art"
-      style="--rowOffset: 4;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/hungary/">
-          Hungary
-        </a>
-        <div class="project-desc">
-          photography
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/hungary/">
-
-
-<picture>
-  <img src="/img/hungary-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/hungary/">
-
-
-<picture>
-  <img src="/img/hungary-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/hungary/">
-
-
-<picture>
-  <img src="/img/hungary-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/hungary/">
-
-
-<picture>
-  <img src="/img/hungary-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-    <section
-      class="project-row"
-      data-tags="projects,art"
-      style="--rowOffset: 5;"
-    >
-      <div class="project-meta">
-        <a class="project-title" href="/projects/fireworks/">
-          Fireworks
-        </a>
-        <div class="project-desc">
-          photography
-        </div>
-      </div>
-
-      <div class="project-thumbs">
-        
-         <a href="/projects/fireworks/">
-
-
-<picture>
-  <img src="/img/fireworks-0-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/fireworks/">
-
-
-<picture>
-  <img src="/img/fireworks-1-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/fireworks/">
-
-
-<picture>
-  <img src="/img/fireworks-2-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-         <a href="/projects/fireworks/">
-
-
-<picture>
-  <img src="/img/fireworks-3-360.jpeg" loading="lazy" decoding="async" alt="">
-</picture>
-</a>
-        
-      </div>
-    </section>
-  
-</div>
-        
       </div>
     </main>
-    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-    <script>
-      // Flickity measures height before photos load; re-measure once each photo arrives.
-      (function () {
-        function fit(el) { var f = window.Flickity && Flickity.data(el); if (f) f.resize(); }
-        document.querySelectorAll(".gallery img").forEach(function (img) {
-          if (!img.complete) img.addEventListener("load", function () { fit(img.closest(".gallery")); });
-        });
-        window.addEventListener("load", function () { document.querySelectorAll(".js-flickity").forEach(fit); });
-      })();
-    </script>
+
+    <div class="zoom-panel" id="zp-music-tech" data-section="music-tech" role="dialog" aria-modal="true" aria-label="Music Tech" hidden>
+      <div class="zp-inner">
+        <div class="zp-bar">
+          <a class="zp-back" href="#">← back</a>
+          <a class="zp-crumb" href="#music-tech">Music Tech</a>
+          <nav class="zp-tabs"><a class="zp-tab" href="#music-tech/works" data-sub="works">Communication</a><a class="zp-tab" href="#music-tech/research" data-sub="research">Related research</a></nav>
+        </div>
+        <h1 class="zp-heading">Music Tech</h1>
+      <div class="zp-group" data-sub="works">
+        <h3 class="zp-group-title">Communication</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/robin/?v=3">Robin</a>
+            <div class="project-desc">instrument</div>
+          </div>
+          <div class="project-thumbs"><a class="row-diagram" href="/projects/robin/?v=3" tabindex="-1"><svg class="dg" viewBox="-34 0 368 112" role="img" aria-label="Robin: human ⇄ machine">
+      <use href="#i-person" x="30" y="10" width="72" height="72"/>
+      <use href="#i-machine" x="198" y="10" width="72" height="72"/>
+      <line class="dg-s" x1="112" y1="38" x2="188" y2="38" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="188" y1="56" x2="112" y2="56" marker-end="url(#ah)"/>
+      <text class="dg-lbl" x="66" y="104">human</text>
+      <text class="dg-lbl" x="234" y="104">machine</text>
+    </svg></a><a href="/projects/robin/?v=3" tabindex="-1"><img src="/img/robin-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/robin/?v=3" tabindex="-1"><img src="/img/robin-1-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 1;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/machine/?v=3">A Machine for Misunderstanding</a>
+            <div class="project-desc">installation</div>
+          </div>
+          <div class="project-thumbs"><a class="row-diagram" href="/projects/machine/?v=3" tabindex="-1"><svg class="dg" viewBox="-34 0 368 112" role="img" aria-label="A Machine for Misunderstanding: human ⇄ machine ⇄ human">
+      <use href="#i-person" x="0" y="14" width="64" height="64"/>
+      <use href="#i-machine" x="118" y="14" width="64" height="64"/>
+      <use href="#i-person" x="236" y="14" width="64" height="64"/>
+      <line class="dg-s" x1="70" y1="38" x2="112" y2="38" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="112" y1="56" x2="70" y2="56" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="188" y1="38" x2="230" y2="38" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="230" y1="56" x2="188" y2="56" marker-end="url(#ah)"/>
+      <text class="dg-lbl" x="32" y="104">human</text>
+      <text class="dg-lbl" x="150" y="104">machine</text>
+      <text class="dg-lbl" x="268" y="104">human</text>
+    </svg></a><a href="/projects/machine/?v=3" tabindex="-1"><img src="/img/machine-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/machine/?v=3" tabindex="-1"><img src="/img/machine-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/machine/?v=3" tabindex="-1"><img src="/img/machine-2-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 2;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/listener/?v=3">Listener</a>
+            <div class="project-desc">sound map</div>
+          </div>
+          <div class="project-thumbs"><a class="row-diagram" href="/projects/listener/?v=3" tabindex="-1"><svg class="dg" viewBox="-34 0 368 112" role="img" aria-label="Listener: environment → machine → human">
+      <use href="#i-env" x="0" y="14" width="64" height="64"/>
+      <use href="#i-machine" x="118" y="14" width="64" height="64"/>
+      <use href="#i-person" x="236" y="14" width="64" height="64"/>
+      <line class="dg-s" x1="70" y1="47" x2="112" y2="47" marker-end="url(#ah)"/>
+      <line class="dg-s" x1="188" y1="47" x2="230" y2="47" marker-end="url(#ah)"/>
+      <text class="dg-lbl" x="32" y="104">environment</text>
+      <text class="dg-lbl" x="150" y="104">machine</text>
+      <text class="dg-lbl" x="268" y="104">human</text>
+    </svg></a><a href="/projects/listener/?v=3" tabindex="-1"><img src="/img/listener-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/listener/?v=3" tabindex="-1"><img src="/img/listener-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/listener/?v=3" tabindex="-1"><img src="/img/listener-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/listener/?v=3" tabindex="-1"><img src="/img/listener-3-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/listener/?v=3" tabindex="-1"><img src="/img/listener-4-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      <div class="zp-group" data-sub="research">
+        <h3 class="zp-group-title">Related research</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/contingency/">A Structural Spectrum of Contingency</a>
+            <div class="project-desc">paper on Robin&#x27;s gestures</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/contingency/" tabindex="-1"><img src="/img/contingency-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/contingency/" tabindex="-1"><img src="/img/contingency-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/contingency/" tabindex="-1"><img src="/img/contingency-2-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 1;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/discipline-without-a-subject/">Discipline Without a Subject</a>
+            <div class="project-desc">paper</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/discipline-without-a-subject/" tabindex="-1"><img src="/img/discipline-without-a-subject-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/discipline-without-a-subject/" tabindex="-1"><img src="/img/discipline-without-a-subject-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/discipline-without-a-subject/" tabindex="-1"><img src="/img/discipline-without-a-subject-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/discipline-without-a-subject/" tabindex="-1"><img src="/img/discipline-without-a-subject-3-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="zoom-panel" id="zp-music" data-section="music" role="dialog" aria-modal="true" aria-label="Music" hidden>
+      <div class="zp-inner">
+        <div class="zp-bar">
+          <a class="zp-back" href="#">← back</a>
+          <a class="zp-crumb" href="#music">Music</a>
+          <nav class="zp-tabs"><a class="zp-tab" href="#music/performance" data-sub="performance">Performance</a><a class="zp-tab" href="#music/production" data-sub="production">Production</a></nav>
+        </div>
+        <h1 class="zp-heading">Music</h1>
+      <div class="zp-group" data-sub="performance">
+        <h3 class="zp-group-title">Performance</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/bass-drum/">Bass Drum Performance</a>
+            <div class="project-desc">ten years of percussion</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/bass-drum/" tabindex="-1"><img src="/img/bass-drum-0-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 1;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/jiangsu-percussion/">Jiangsu Percussion Contest</a>
+            <div class="project-desc">first prize, snare &amp; marimba</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/jiangsu-percussion/" tabindex="-1"><img src="/img/jiangsu-percussion-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/jiangsu-percussion/" tabindex="-1"><img src="/img/jiangsu-percussion-1-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 2;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/pas-percussion-week/">PAS China Percussion Week</a>
+            <div class="project-desc">ensemble gold</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/pas-percussion-week/" tabindex="-1"><img src="/img/pas-percussion-week-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/pas-percussion-week/" tabindex="-1"><img src="/img/pas-percussion-week-1-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      <div class="zp-group" data-sub="production">
+        <h3 class="zp-group-title">Production</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/rs-naive-early-life/">R’s naïve early life</a>
+            <div class="project-desc">mixtape</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/rs-naive-early-life/" tabindex="-1"><img src="/img/rs-naive-early-life-0-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="zoom-panel" id="zp-leadership" data-section="leadership" role="dialog" aria-modal="true" aria-label="International Community Leadership" hidden>
+      <div class="zp-inner">
+        <div class="zp-bar">
+          <a class="zp-back" href="#">← back</a>
+          <a class="zp-crumb" href="#leadership">International Community Leadership</a>
+          <nav class="zp-tabs"><a class="zp-tab" href="#leadership/campus" data-sub="campus">School Community</a><a class="zp-tab" href="#leadership/global" data-sub="global">Global Programs &amp; Research</a></nav>
+        </div>
+        <h1 class="zp-heading">International Community Leadership</h1>
+      <div class="zp-group" data-sub="campus">
+        <h3 class="zp-group-title">School Community</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/student-union/">Student Union</a>
+            <div class="project-desc">arts minister</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/student-union/" tabindex="-1"><img src="/img/student-union-0-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 1;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/school-press/">School Press</a>
+            <div class="project-desc">president</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/school-press/" tabindex="-1"><img src="/img/school-press-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/school-press/" tabindex="-1"><img src="/img/school-press-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/school-press/" tabindex="-1"><img src="/img/school-press-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/school-press/" tabindex="-1"><img src="/img/school-press-3-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/school-press/" tabindex="-1"><img src="/img/school-press-4-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      <div class="zp-group" data-sub="global">
+        <h3 class="zp-group-title">Global Programs &amp; Research</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/ricci-scholars/">RICCI Scholars</a>
+            <div class="project-desc">exchange, New York</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/ricci-scholars/" tabindex="-1"><img src="/img/ricci-scholars-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/ricci-scholars/" tabindex="-1"><img src="/img/ricci-scholars-1-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 1;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/feiyue-plan/">Feiyue Plan, Nanjing University</a>
+            <div class="project-desc">fieldwork, Tokyo &amp; Tsukuba</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/feiyue-plan/" tabindex="-1"><img src="/img/feiyue-plan-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/feiyue-plan/" tabindex="-1"><img src="/img/feiyue-plan-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/feiyue-plan/" tabindex="-1"><img src="/img/feiyue-plan-2-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 2;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/china-thinks-big/">China Thinks Big</a>
+            <div class="project-desc">research forum</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/china-thinks-big/" tabindex="-1"><img src="/img/china-thinks-big-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/china-thinks-big/" tabindex="-1"><img src="/img/china-thinks-big-1-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 3;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/music-classifier/">NYU Shanghai AI Summer</a>
+            <div class="project-desc">music classifier</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/music-classifier/" tabindex="-1"><img src="/img/music-classifier-0-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 4;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/nyush-ima/">NYU Shanghai IMA Summer</a>
+            <div class="project-desc">interactive media</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/nyush-ima/" tabindex="-1"><img src="/img/nyush-ima-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/nyush-ima/" tabindex="-1"><img src="/img/nyush-ima-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/nyush-ima/" tabindex="-1"><img src="/img/nyush-ima-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/nyush-ima/" tabindex="-1"><img src="/img/nyush-ima-3-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/nyush-ima/" tabindex="-1"><img src="/img/nyush-ima-4-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="zoom-panel" id="zp-arts" data-section="arts" role="dialog" aria-modal="true" aria-label="Arts &amp; Life" hidden>
+      <div class="zp-inner">
+        <div class="zp-bar">
+          <a class="zp-back" href="#">← back</a>
+          <a class="zp-crumb" href="#arts">Arts &amp; Life</a>
+          <nav class="zp-tabs"><a class="zp-tab" href="#arts/literature" data-sub="literature">Literature</a><a class="zp-tab" href="#arts/photography" data-sub="photography">Photography</a></nav>
+        </div>
+        <h1 class="zp-heading">Arts &amp; Life</h1>
+      <div class="zp-group" data-sub="literature">
+        <h3 class="zp-group-title">Literature</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/daojie-collection/">Collected Writings of R.</a>
+            <div class="project-desc">writing</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/daojie-collection/" tabindex="-1"><img src="/img/daojie-collection-0-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      <div class="zp-group" data-sub="photography">
+        <h3 class="zp-group-title">Photography</h3>
+        <div class="project-list">
+        <section class="project-row" data-tags="projects" style="--rowOffset: 0;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/kamakura/">Kamakura</a>
+            <div class="project-desc">photography</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/kamakura/" tabindex="-1"><img src="/img/kamakura-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/kamakura/" tabindex="-1"><img src="/img/kamakura-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/kamakura/" tabindex="-1"><img src="/img/kamakura-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/kamakura/" tabindex="-1"><img src="/img/kamakura-3-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/kamakura/" tabindex="-1"><img src="/img/kamakura-4-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 1;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/hungary/">Hungary</a>
+            <div class="project-desc">photography</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/hungary/" tabindex="-1"><img src="/img/hungary-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/hungary/" tabindex="-1"><img src="/img/hungary-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/hungary/" tabindex="-1"><img src="/img/hungary-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/hungary/" tabindex="-1"><img src="/img/hungary-3-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        <section class="project-row" data-tags="projects" style="--rowOffset: 2;">
+          <div class="project-meta">
+            <a class="project-title" href="/projects/fireworks/">Fireworks</a>
+            <div class="project-desc">photography</div>
+          </div>
+          <div class="project-thumbs"><a href="/projects/fireworks/" tabindex="-1"><img src="/img/fireworks-0-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/fireworks/" tabindex="-1"><img src="/img/fireworks-1-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/fireworks/" tabindex="-1"><img src="/img/fireworks-2-360.jpeg" loading="lazy" decoding="async" alt=""></a><a href="/projects/fireworks/" tabindex="-1"><img src="/img/fireworks-3-360.jpeg" loading="lazy" decoding="async" alt=""></a></div>
+        </section>
+        </div>
+      </div>
+      </div>
+    </div>
   </body>
 </html>

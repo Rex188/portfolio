@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Machine for Misunderstanding — Rex Li</title>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/nav.css?v=3">
+<link rel="stylesheet" href="/css/nav.css?v=4">
 <script type="module" src="/assets/main.js?v=2" defer></script>
 <style>
 /* VOICE: same wall as before; cards carry the work, mostly as diagrams.
@@ -114,6 +114,55 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
 }
 </style>
 <style>:root[data-theme]{--page:var(--bg);--pageink:var(--text);--pagemute:color-mix(in srgb,var(--text) 55%,var(--bg));--card:var(--bg);--ink:var(--text);--mute:color-mix(in srgb,var(--text) 60%,var(--bg));--line:color-mix(in srgb,var(--text) 15%,var(--bg));--ph:color-mix(in srgb,var(--text) 8%,var(--bg))}.card{border-top:1px solid var(--line)}.mot,.lede{max-width:none}@media(min-width:641px){.it{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}</style>
+<style>/* wider column */
+@media screen{.wrap{max-width:1200px}}
+.app .gh{background:var(--card)!important;color:var(--ink)!important}
+.app .gh + .gh{margin-top:12px}
+/* Reflection and future work card */
+.conv{font-size:clamp(11.88px,1.38vw,15px)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--sig);margin:0 0 6px!important;font-weight:600}
+.convfig{display:block;width:min(100%,340px);height:auto;margin:0 0 10px;overflow:visible}
+.cvs{fill:none;stroke:#1f6bff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cva{fill:#1f6bff}
+.cvl{fill:currentColor;font:600 14px "Inconsolata",monospace;text-anchor:middle}
+.convline{margin-bottom:18px!important}
+.dsub{color:var(--mute);margin:calc(-1*clamp(4px,1vw,12px)) 0 clamp(10px,1.6vw,18px)!important}
+.dx{display:block;width:100%;height:auto;margin:clamp(6px,1.4vw,14px) 0;overflow:visible}
+.dx text{fill:currentColor;font-family:"Inconsolata",monospace;font-size:13px}
+.dx .m{fill:var(--mute)} .dx .s{fill:var(--sig)} .dx .b{font-weight:700}
+.dx .ln{stroke:currentColor;stroke-width:1.5;fill:none} .dx .lnS{stroke:var(--sig);stroke-width:1.8;fill:none}
+.dx .bx{fill:none;stroke:currentColor;stroke-width:1.5} .dx .bxS{fill:none;stroke:var(--sig);stroke-width:1.8}
+.dx .on{fill:currentColor} .dx .off{fill:none;stroke:var(--line);stroke-width:1.2} .dx .band{fill:var(--sig);opacity:.22} .dx .bandS{fill:var(--sig);opacity:.55}
+.dx .ar{fill:currentColor} .dx .arS{fill:var(--sig)}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:clamp(8px,1.6vw,16px) 0 0}
+.spec dt{color:var(--mute);font-size:clamp(12.5px,1.56vw,16.88px)} .spec dd{margin:0;font-size:clamp(12.5px,1.56vw,16.88px);line-height:1.35}
+.dtake{font-weight:700;margin:clamp(8px,1.6vw,16px) 0 0!important}
+.dex{margin:6px 0 0;padding:clamp(8px,1.4vw,12px) clamp(10px,1.6vw,14px);border-left:3px solid var(--sig);background:var(--ph);font-size:clamp(12px,1.45vw,15.5px)!important;line-height:1.35}
+@media (max-width:640px){.spec{grid-template-columns:1fr}.spec dt{margin-top:6px}}
+.dfig{margin:0}
+.dimg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.dcap{color:var(--mute);font-size:clamp(12px,1.45vw,15.5px)!important;line-height:1.35;margin:8px 0 0!important}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.2vw,24px);align-items:start}
+.dgrid.wide{grid-template-columns:1.1fr .9fr}
+.term{background:#111;color:#e6e6e6;border-radius:8px;overflow:hidden;font:500 clamp(11.5px,1.32vw,14.5px)/1.5 "Inconsolata",monospace}
+.term .tb{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#1d1d1d;color:#9a9a9a;font-size:.9em}
+.term .tb i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term .tb i:nth-child(1){background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term .tb span{margin-left:8px}
+.term pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:inherit}
+.term .k{color:#c3a6ff}.term .n{color:#f7c66c}.term .s2{color:#9ad1a0}.term .c{color:#7d7d7d}
+.dstats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;color:var(--mute);font-size:clamp(12px,1.45vw,15.5px)}
+.dstats b{color:var(--ink)}
+.heads{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.heads li{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:clamp(13px,1.6vw,17px)}
+.heads li:first-child{border-top:0}
+.heads li b{color:var(--sig)}
+@media (max-width:640px){.dgrid,.dgrid.wide{grid-template-columns:1fr}}
+.rf .q{font-weight:700;margin-top:4px}
+.rf h3{margin:clamp(16px,2.6vw,28px) 0 10px;font-size:clamp(15px,1.9vw,20px)}
+.rf ul{margin:0;padding-left:1.2em}
+.rf li{margin:0 0 10px;line-height:1.45;font-size:clamp(13.75px,1.81vw,18.75px)}
+.rf li::marker{color:var(--sig)}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -167,7 +216,28 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
  <h2>Motivation</h2>
  <div class="body mot">
   <div>
-   <p>A few facts you have to admit:</p>
+   <p class="conv">Conversation II · human ⇄ machine ⇄ human</p>
+  <svg class="convfig" viewBox="-34 0 368 112" role="img" aria-label="Conversation II: human ⇄ machine ⇄ human"><defs>
+    <marker id="cv-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path class="cva" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <symbol id="cv-person" viewBox="0 0 80 80"><circle class="cvs" cx="40" cy="22" r="13"/><path class="cvs" d="M16 74 Q16 44 40 44 Q64 44 64 74 Z"/></symbol>
+    <symbol id="cv-machine" viewBox="0 0 80 80"><rect class="cvs" x="8" y="10" width="64" height="48" rx="8"/><rect class="cvs" x="18" y="20" width="44" height="28" rx="3"/><path class="cvs" d="M40 58 V70 M26 72 H54"/></symbol>
+    <symbol id="cv-env" viewBox="0 0 80 80"><circle class="cvs" cx="60" cy="18" r="8"/><path class="cvs" d="M4 70 L28 32 L44 54 L54 42 L76 70 Z"/><path class="cvs" d="M6 18 q6 -6 12 0 t12 0"/></symbol>
+  </defs>
+      <use href="#cv-person" x="0" y="14" width="64" height="64"/>
+      <use href="#cv-machine" x="118" y="14" width="64" height="64"/>
+      <use href="#cv-person" x="236" y="14" width="64" height="64"/>
+      <line class="cvs" x1="70" y1="38" x2="112" y2="38" marker-end="url(#cv-ah)"/>
+      <line class="cvs" x1="112" y1="56" x2="70" y2="56" marker-end="url(#cv-ah)"/>
+      <line class="cvs" x1="188" y1="38" x2="230" y2="38" marker-end="url(#cv-ah)"/>
+      <line class="cvs" x1="230" y1="56" x2="188" y2="56" marker-end="url(#cv-ah)"/>
+      <text class="cvl" x="32" y="104">human</text>
+      <text class="cvl" x="150" y="104">machine</text>
+      <text class="cvl" x="268" y="104">human</text>
+  </svg>
+  <p class="convline">Here the machine is the <b>channel</b>. Two people can reach each other only through a sonification of each other's words.</p>
+  <p>A few facts you have to admit:</p>
    <ol>
     <li>Most communication happens online.</li>
     <li>Online conversation carries fewer cues.</li>
@@ -237,6 +307,26 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
    </div>
 </div>
 
+<!-- Training the model -->
+<div class="card auto">
+ <h2>Training the model</h2>
+ <p class="dsub">A 1.5-billion-parameter model, fine-tuned to answer only in VAD.</p>
+ <div class="dgrid">
+  <div class="term"><div class="tb"><i></i><i></i><i></i><span>training/data/val.json</span></div><pre><span class="k">"input"</span>: <span class="s2">"I'm listening to the rain. It makes me want to stay in bed forever. I don't know if that's what I want."</span>
+
+<span class="k">"output"</span>: {<span class="k">"valence"</span>: <span class="n">0.6</span>, <span class="k">"arousal"</span>: <span class="n">0.45</span>,
+           <span class="k">"dominance"</span>: <span class="n">0.65</span>, <span class="k">"confidence"</span>: <span class="n">0.57</span>}</pre></div>
+  <div class="term"><div class="tb"><i></i><i></i><i></i><span>models/qwen_lora/adapter_config.json</span></div><pre><span class="k">"peft_type"</span>: <span class="s2">"LORA"</span>,
+<span class="k">"task_type"</span>: <span class="s2">"CAUSAL_LM"</span>,
+<span class="k">"r"</span>: <span class="n">16</span>,
+<span class="k">"lora_alpha"</span>: <span class="n">32</span>,
+<span class="k">"lora_dropout"</span>: <span class="n">0.05</span>,
+<span class="k">"target_modules"</span>: [<span class="s2">"q_proj"</span>, <span class="s2">"k_proj"</span>, <span class="s2">"v_proj"</span>,
+  <span class="s2">"o_proj"</span>, <span class="s2">"gate_proj"</span>, <span class="s2">"up_proj"</span>, <span class="s2">"down_proj"</span>]</pre></div>
+ </div>
+ <p class="dstats"><span><b>Qwen2.5-1.5B-Instruct</b></span><span><b>30,807</b> training · <b>1,621</b> validation</span><span><b>3</b> epochs · lr <b>2e-4</b></span><span>loss on the JSON answer only</span><span>~<b>5 min</b> on one RTX 4090</span></p>
+</div>
+
 <!-- Blind test -->
 <div class="card">
  <h2>Blind test</h2>
@@ -245,6 +335,14 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
   <div class="lg2"><span><i class="m"></i>After the model</span><span><i class="s"></i>After the music</span></div>
   <div class="grs"><div class="gr"><span>Conversation 1</span><div><p><i class="m" style="width:46.8%"></i></p><p><i class="s" style="width:94.0%"></i></p></div></div><div class="gr"><span>Conversation 2</span><div><p><i class="m" style="width:54.0%"></i></p><p><i class="s" style="width:77.8%"></i></p></div></div><div class="gr"><span>Conversation 3</span><div><p><i class="m" style="width:48.2%"></i></p><p><i class="s" style="width:66.2%"></i></p></div></div></div>
  </div>
+</div>
+
+<!-- One session, round by round -->
+<div class="card auto">
+ <h2>One session, round by round</h2>
+ <p class="dsub">The unedited log of a blind-test session.</p>
+ <figure class="dfig"><img class="dimg" src="img/session_summary.jpg" alt="Session log: valence and arousal trajectory, misunderstanding metrics, and four rounds of what was typed, read, sent and heard" width="1800" height="1133" loading="lazy">
+  <figcaption class="dcap">For each round: what A typed, how the language model read it, the voltages sent to VCV Rack, and what B heard. Model gap 0.159, medium gap 0.216 (this session used the DeepSeek API as the reader).</figcaption></figure>
 </div>
 
 <!-- Conversations -->
@@ -272,10 +370,26 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
 </div>
 
 
+<!-- Reflection and future work -->
+<div class="card auto">
+ <h2>Reflection and future work</h2>
+ <div class="body mot rf">
+  <p>A Machine for Misunderstanding is a parameter-mapping sonification of emotion: text → VAD → eight synthesis parameters. The blind test shows what this channel keeps. B never decoded A's emotion and heard stress where A meant joy. But from round two on, B tracked every change A asked for: “happier” arrived as “getting better.” Like a lossy codec, the mapping preserved relative change and discarded the absolute state.</p>
+  <p class="q">If music can carry the direction of a feeling but not the feeling itself, what are two people agreeing on when a conversation seems to work?</p>
+  <h3>Future work</h3>
+  <ul>
+   <li><b>Measure the channel.</b> Send the same conversations through text-only, voice-only and music-only versions, to see whether music is unusually lossy or simply honest about a loss every medium has.</li>
+   <li><b>Lens-model analysis.</b> Model which acoustic cues the mapping encodes and which cues listeners rely on, and find where the two weightings diverge.</li>
+   <li><b>Scale the blind test.</b> Test the pilot's finding, that music carries the direction of a feeling but not its state, with more participants, and ask whether the gap can be designed: narrowed for therapy, widened for art.</li>
+  </ul>
+ </div>
+</div>
+
 <!-- Appendix -->
 <div class="card auto app">
  <h2>Appendix</h2>
  <a class="gh" href="https://github.com/Rex188/Machine-for-Misunderstanding" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div><b>Source code on GitHub</b><span>github.com/Rex188/Machine-for-Misunderstanding</span></div><span class="go">→</span></a>
+<a class="gh" href="/projects/discipline-without-a-subject/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h6.5L13 4.5V15H3V1zm1 1v12h8V5H9V2H4zm6 .7V4h1.3L10 2.7zM5.5 7h5v1h-5V7zm0 2h5v1h-5V9zm0 2h3.5v1H5.5v-1z"/></svg><div><b>Related paper: Discipline Without a Subject</b><span>RLHF, Foucauldian power and the behavioral pathologies of AI alignment</span></div><span class="go">→</span></a>
 </div>
 
 </div>

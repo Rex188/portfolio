@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listener — Rex Li</title>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/nav.css?v=3">
+<link rel="stylesheet" href="/css/nav.css?v=4">
 <script type="module" src="/assets/main.js?v=2" defer></script>
 <style>
 /* VOICE: same wall as Robin and Machine; cards carry the work.
@@ -97,6 +97,54 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bo
 }
 </style>
 <style>:root[data-theme]{--page:var(--bg);--pageink:var(--text);--pagemute:color-mix(in srgb,var(--text) 55%,var(--bg));--card:var(--bg);--ink:var(--text);--mute:color-mix(in srgb,var(--text) 60%,var(--bg));--line:color-mix(in srgb,var(--text) 15%,var(--bg));--ph:color-mix(in srgb,var(--text) 8%,var(--bg))}.card{border-top:1px solid var(--line)}.mot,.lede{max-width:none}@media(min-width:641px){.it{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}</style>
+<style>/* wider column */
+@media screen{.wrap{max-width:1200px}}
+.app .gh{background:var(--card)!important;color:var(--ink)!important}
+/* Reflection and future work card */
+.conv{font-size:clamp(11.88px,1.38vw,15px)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--sig);margin:0 0 6px!important;font-weight:600}
+.convfig{display:block;width:min(100%,340px);height:auto;margin:0 0 10px;overflow:visible}
+.cvs{fill:none;stroke:#1f6bff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cva{fill:#1f6bff}
+.cvl{fill:currentColor;font:600 14px "Inconsolata",monospace;text-anchor:middle}
+.convline{margin-bottom:18px!important}
+.dsub{color:var(--mute);margin:calc(-1*clamp(4px,1vw,12px)) 0 clamp(10px,1.6vw,18px)!important}
+.dx{display:block;width:100%;height:auto;margin:clamp(6px,1.4vw,14px) 0;overflow:visible}
+.dx text{fill:currentColor;font-family:"Inconsolata",monospace;font-size:13px}
+.dx .m{fill:var(--mute)} .dx .s{fill:var(--sig)} .dx .b{font-weight:700}
+.dx .ln{stroke:currentColor;stroke-width:1.5;fill:none} .dx .lnS{stroke:var(--sig);stroke-width:1.8;fill:none}
+.dx .bx{fill:none;stroke:currentColor;stroke-width:1.5} .dx .bxS{fill:none;stroke:var(--sig);stroke-width:1.8}
+.dx .on{fill:currentColor} .dx .off{fill:none;stroke:var(--line);stroke-width:1.2} .dx .band{fill:var(--sig);opacity:.22} .dx .bandS{fill:var(--sig);opacity:.55}
+.dx .ar{fill:currentColor} .dx .arS{fill:var(--sig)}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:clamp(8px,1.6vw,16px) 0 0}
+.spec dt{color:var(--mute);font-size:clamp(12.5px,1.56vw,16.88px)} .spec dd{margin:0;font-size:clamp(12.5px,1.56vw,16.88px);line-height:1.35}
+.dtake{font-weight:700;margin:clamp(8px,1.6vw,16px) 0 0!important}
+.dex{margin:6px 0 0;padding:clamp(8px,1.4vw,12px) clamp(10px,1.6vw,14px);border-left:3px solid var(--sig);background:var(--ph);font-size:clamp(12px,1.45vw,15.5px)!important;line-height:1.35}
+@media (max-width:640px){.spec{grid-template-columns:1fr}.spec dt{margin-top:6px}}
+.dfig{margin:0}
+.dimg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.dcap{color:var(--mute);font-size:clamp(12px,1.45vw,15.5px)!important;line-height:1.35;margin:8px 0 0!important}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.2vw,24px);align-items:start}
+.dgrid.wide{grid-template-columns:1.1fr .9fr}
+.term{background:#111;color:#e6e6e6;border-radius:8px;overflow:hidden;font:500 clamp(11.5px,1.32vw,14.5px)/1.5 "Inconsolata",monospace}
+.term .tb{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#1d1d1d;color:#9a9a9a;font-size:.9em}
+.term .tb i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term .tb i:nth-child(1){background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term .tb span{margin-left:8px}
+.term pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:inherit}
+.term .k{color:#c3a6ff}.term .n{color:#f7c66c}.term .s2{color:#9ad1a0}.term .c{color:#7d7d7d}
+.dstats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;color:var(--mute);font-size:clamp(12px,1.45vw,15.5px)}
+.dstats b{color:var(--ink)}
+.heads{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.heads li{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:clamp(13px,1.6vw,17px)}
+.heads li:first-child{border-top:0}
+.heads li b{color:var(--sig)}
+@media (max-width:640px){.dgrid,.dgrid.wide{grid-template-columns:1fr}}
+.rf .q{font-weight:700;margin-top:4px}
+.rf h3{margin:clamp(16px,2.6vw,28px) 0 10px;font-size:clamp(15px,1.9vw,20px)}
+.rf ul{margin:0;padding-left:1.2em}
+.rf li{margin:0 0 10px;line-height:1.45;font-size:clamp(13.75px,1.81vw,18.75px)}
+.rf li::marker{color:var(--sig)}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -150,7 +198,26 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bo
  <h2>Motivation</h2>
  <div class="body mot">
   <div>
-   <p>I first watched <i>All About Lily Chou-Chou</i> at one in the morning.</p>
+   <p class="conv">Conversation III · environment → machine → human</p>
+  <svg class="convfig" viewBox="-34 0 368 112" role="img" aria-label="Conversation III: environment → machine → human"><defs>
+    <marker id="cv-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path class="cva" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <symbol id="cv-person" viewBox="0 0 80 80"><circle class="cvs" cx="40" cy="22" r="13"/><path class="cvs" d="M16 74 Q16 44 40 44 Q64 44 64 74 Z"/></symbol>
+    <symbol id="cv-machine" viewBox="0 0 80 80"><rect class="cvs" x="8" y="10" width="64" height="48" rx="8"/><rect class="cvs" x="18" y="20" width="44" height="28" rx="3"/><path class="cvs" d="M40 58 V70 M26 72 H54"/></symbol>
+    <symbol id="cv-env" viewBox="0 0 80 80"><circle class="cvs" cx="60" cy="18" r="8"/><path class="cvs" d="M4 70 L28 32 L44 54 L54 42 L76 70 Z"/><path class="cvs" d="M6 18 q6 -6 12 0 t12 0"/></symbol>
+  </defs>
+      <use href="#cv-env" x="0" y="14" width="64" height="64"/>
+      <use href="#cv-machine" x="118" y="14" width="64" height="64"/>
+      <use href="#cv-person" x="236" y="14" width="64" height="64"/>
+      <line class="cvs" x1="70" y1="47" x2="112" y2="47" marker-end="url(#cv-ah)"/>
+      <line class="cvs" x1="188" y1="47" x2="230" y2="47" marker-end="url(#cv-ah)"/>
+      <text class="cvl" x="32" y="104">environment</text>
+      <text class="cvl" x="150" y="104">machine</text>
+      <text class="cvl" x="268" y="104">human</text>
+  </svg>
+  <p class="convline">No performer and no controller: the <b>environment</b> is the only input, and the person is the audience of what the machine chose to keep.</p>
+  <p>I first watched <i>All About Lily Chou-Chou</i> at one in the morning.</p>
    <p><i>Clair de Lune</i> kept coming back, like a color I couldn't name.</p>
    <p>I used to think listening was receiving. But the music stayed with me after the film ended.</p>
    <p class="key">Listening is not reception. It is how the outside becomes part of you.</p>
@@ -189,6 +256,34 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bo
  <p class="tag">The modules are tools. The decisions are mine.</p>
 </div>
 
+<!-- Three read heads -->
+<div class="card auto">
+ <h2>Three read heads</h2>
+ <p class="dsub">One memory, read at four speeds.</p>
+ <div class="dgrid wide">
+  <figure class="dfig"><img class="dimg" src="img/03_slow.jpg" alt="Four Ruminate read heads in VCV Rack" width="900" height="900" loading="lazy"></figure>
+  <div>
+   <ul class="heads">
+    <li><b>×100</b><span>speed 0.01 · 0.4 s becomes 40 s</span></li>
+    <li><b>×250</b><span>speed 0.004 · 0.4 s becomes 100 s</span></li>
+    <li><b>×500</b><span>speed 0.002 · 0.4 s becomes 200 s</span></li>
+    <li><b>×1</b><span>speed 1.0 · modulates timbre (FM / AM)</span></li>
+   </ul>
+   <p class="dcap">Brainwash writes each event into a shared Memory; Ruminate heads read it back. The three slow heads send out control voltages, not sound.</p>
+  </div>
+ </div>
+</div>
+
+<!-- From sound to LFO -->
+<div class="card auto">
+ <h2>From sound to LFO</h2>
+ <p class="dsub">Slowing a sound by 100 divides every frequency by 100.</p>
+ <svg class="dx" viewBox="0 0 640 150" role="img" aria-label="Spectrum of the Yihe Road recording with three bands that are moved into the alpha range"><text class="m" x="40" y="12">Yihe Road recording · spectrum</text><rect class="band" x="328.2" y="18" width="50.2" height="104"/><text class="s" x="353.3" y="34" text-anchor="middle">÷100</text><rect class="band" x="402.5" y="18" width="50.2" height="104"/><text class="s" x="427.6" y="34" text-anchor="middle">÷250</text><rect class="band" x="458.7" y="18" width="50.2" height="104"/><text class="s" x="483.8" y="34" text-anchor="middle">÷500</text><polyline class="ln" points="44.7,64.5 63.5,52.5 79.1,43.6 91.6,33.0 101.0,31.9 110.4,34.3 119.8,32.4 129.2,31.4 135.4,29.6 141.7,24.4 147.9,20.7 154.2,20.0 157.3,20.8 163.6,21.1 166.7,25.9 173.0,27.8 176.1,26.5 179.2,26.2 185.5,25.2 188.6,23.8 191.7,25.3 194.9,26.8 198.0,28.0 201.1,29.4 204.2,28.9 207.4,30.1 210.5,30.0 213.6,29.7 216.8,28.7 219.9,26.3 223.0,25.4 226.1,24.3 229.3,24.4 232.4,25.8 235.5,27.8 238.7,27.4 241.8,29.5 244.9,30.0 248.0,31.2 251.2,28.5 254.3,31.0 257.4,31.4 260.6,32.2 263.7,29.3 266.8,30.6 269.9,29.2 273.1,26.3 276.2,31.1 279.3,33.0 282.5,34.2 285.6,34.6 288.7,34.4 291.8,32.3 295.0,32.8 298.1,32.6 301.2,32.5 304.4,38.3 307.5,38.6 310.6,38.3 313.7,40.2 316.9,43.7 320.0,42.9 323.1,45.7 326.3,48.0 329.4,48.9 332.5,49.3 335.6,52.8 338.8,55.0 341.9,54.7 345.0,54.9 348.2,55.2 351.3,55.5 354.4,58.8 357.5,60.4 360.7,62.6 363.8,64.8 366.9,68.0 370.1,67.6 373.2,67.2 376.3,67.9 379.4,68.1 382.6,68.6 385.7,69.4 388.8,70.4 392.0,70.1 395.1,69.9 398.2,69.2 401.3,69.5 404.5,71.1 407.6,71.9 410.7,72.5 413.9,71.9 417.0,72.7 420.1,72.8 423.2,74.5 426.4,74.6 429.5,74.3 432.6,74.7 435.8,75.7 438.9,76.8 442.0,77.8 445.1,78.7 448.3,78.7 451.4,79.6 454.5,80.7 457.7,80.9 460.8,81.5 463.9,81.9 467.0,82.2 470.2,83.4 473.3,84.8 476.4,86.0 479.6,87.0 482.7,87.3 485.8,87.7 488.9,88.4 492.1,88.6 495.2,90.2 498.3,90.8 501.5,91.8 504.6,92.9 507.7,93.7 510.8,94.3 514.0,95.4 517.1,95.2 520.2,96.2 523.4,97.4 526.5,98.3 529.6,97.8 532.7,96.9 535.9,98.1 539.0,99.6 542.1,99.2 545.3,99.3 548.4,98.9 551.5,98.7 554.6,100.6 557.8,103.1 560.9,104.7 564.0,108.7 567.2,113.3 570.3,116.2 573.4,115.3 576.5,108.8 579.7,104.1 582.8,103.2 585.9,117.2 589.1,120.0 592.2,120.0 595.3,120.0 598.4,120.0"/><line class="ln" x1="40" y1="122" x2="600" y2="122"/><line class="ln" x1="40.0" y1="118" x2="40.0" y2="126"/><text class="m" x="40.0" y="142" text-anchor="middle">20</text><line class="ln" x1="170.5" y1="118" x2="170.5" y2="126"/><text class="m" x="170.5" y="142" text-anchor="middle">100</text><line class="ln" x1="357.1" y1="118" x2="357.1" y2="126"/><text class="m" x="357.1" y="142" text-anchor="middle">1k</text><line class="ln" x1="543.8" y1="118" x2="543.8" y2="126"/><text class="m" x="543.8" y="142" text-anchor="middle">10k</text><line class="ln" x1="600.0" y1="118" x2="600.0" y2="126"/><text class="m" x="600.0" y="142" text-anchor="middle">20k</text><text class="m" x="600" y="142" text-anchor="end" dx="0" dy="0"></text></svg>
+ <svg class="dx" viewBox="0 0 640 130" role="img" aria-label="700 to 1300 hertz from the recording, slowed 100 times, oscillating at about 8 hertz"><text class="m" x="40" y="12">700–1,300 Hz from the same recording (10.5 s), slowed ×100</text><line class="ln" x1="40" y1="70" x2="600" y2="70" style="stroke:var(--line)"/><polyline class="lnS" points="40.0,67.5 40.6,66.1 41.3,64.7 41.9,63.4 42.5,62.1 43.2,60.9 43.8,59.7 44.4,58.7 45.1,57.8 45.7,57.0 46.4,56.3 47.0,55.8 47.6,55.4 48.3,55.2 48.9,55.1 49.5,55.2 50.2,55.4 50.8,55.8 51.4,56.4 52.1,57.1 52.7,57.9 53.3,58.8 54.0,59.9 54.6,61.1 55.3,62.4 55.9,63.8 56.5,65.2 57.2,66.7 57.8,68.3 58.4,69.9 59.1,71.5 59.7,73.1 60.3,74.6 61.0,76.2 61.6,77.6 62.2,79.0 62.9,80.3 63.5,81.5 64.2,82.6 64.8,83.5 65.4,84.3 66.1,84.9 66.7,85.4 67.3,85.8 68.0,85.9 68.6,85.9 69.2,85.7 69.9,85.4 70.5,84.9 71.1,84.2 71.8,83.4 72.4,82.4 73.1,81.4 73.7,80.2 74.3,78.9 75.0,77.5 75.6,76.1 76.2,74.6 76.9,73.1 77.5,71.5 78.1,70.0 78.8,68.5 79.4,67.0 80.0,65.5 80.7,64.1 81.3,62.7 82.0,61.4 82.6,60.2 83.2,59.1 83.9,58.1 84.5,57.2 85.1,56.4 85.8,55.7 86.4,55.2 87.0,54.7 87.7,54.4 88.3,54.2 88.9,54.1 89.6,54.2 90.2,54.4 90.9,54.7 91.5,55.2 92.1,55.7 92.8,56.5 93.4,57.3 94.0,58.3 94.7,59.4 95.3,60.6 95.9,61.9 96.6,63.3 97.2,64.9 97.8,66.5 98.5,68.3 99.1,70.1 99.8,71.9 100.4,73.9 101.0,75.8 101.7,77.8 102.3,79.7 102.9,81.6 103.6,83.5 104.2,85.2 104.8,86.9 105.5,88.4 106.1,89.7 106.7,90.9 107.4,91.8 108.0,92.5 108.6,93.0 109.3,93.1 109.9,93.0 110.6,92.6 111.2,91.8 111.8,90.8 112.5,89.4 113.1,87.7 113.7,85.8 114.4,83.6 115.0,81.1 115.6,78.5 116.3,75.6 116.9,72.7 117.5,69.6 118.2,66.4 118.8,63.3 119.5,60.2 120.1,57.2 120.7,54.4 121.4,51.7 122.0,49.3 122.6,47.1 123.3,45.3 123.9,43.8 124.5,42.7 125.2,42.0 125.8,41.8 126.4,41.9 127.1,42.5 127.7,43.4 128.4,44.8 129.0,46.5 129.6,48.6 130.3,51.0 130.9,53.7 131.5,56.6 132.2,59.7 132.8,62.9 133.4,66.1 134.1,69.4 134.7,72.7 135.3,75.8 136.0,78.8 136.6,81.6 137.3,84.1 137.9,86.4 138.5,88.3 139.2,90.0 139.8,91.2 140.4,92.1 141.1,92.7 141.7,92.8 142.3,92.6 143.0,92.1 143.6,91.3 144.2,90.1 144.9,88.8 145.5,87.1 146.2,85.4 146.8,83.4 147.4,81.4 148.1,79.4 148.7,77.3 149.3,75.3 150.0,73.3 150.6,71.4 151.2,69.7 151.9,68.1 152.5,66.7 153.1,65.4 153.8,64.4 154.4,63.5 155.1,62.8 155.7,62.4 156.3,62.0 157.0,61.9 157.6,61.9 158.2,61.9 158.9,62.1 159.5,62.4 160.1,62.6 160.8,62.9 161.4,63.2 162.0,63.5 162.7,63.7 163.3,63.9 164.0,64.0 164.6,64.1 165.2,64.0 165.9,63.9 166.5,63.7 167.1,63.5 167.8,63.2 168.4,62.9 169.0,62.6 169.7,62.3 170.3,62.0 170.9,61.8 171.6,61.7 172.2,61.6 172.8,61.7 173.5,61.9 174.1,62.3 174.8,62.8 175.4,63.4 176.0,64.3 176.7,65.2 177.3,66.4 177.9,67.6 178.6,69.0 179.2,70.6 179.8,72.2 180.5,73.8 181.1,75.5 181.7,77.2 182.4,78.9 183.0,80.5 183.7,82.0 184.3,83.4 184.9,84.7 185.6,85.8 186.2,86.7 186.8,87.4 187.5,87.9 188.1,88.2 188.7,88.2 189.4,87.9 190.0,87.4 190.6,86.7 191.3,85.7 191.9,84.6 192.6,83.2 193.2,81.6 193.8,79.9 194.5,78.0 195.1,76.0 195.7,74.0 196.4,71.9 197.0,69.7 197.6,67.6 198.3,65.5 198.9,63.4 199.5,61.4 200.2,59.5 200.8,57.7 201.5,56.0 202.1,54.5 202.7,53.2 203.4,52.0 204.0,51.1 204.6,50.3 205.3,49.7 205.9,49.3 206.5,49.2 207.2,49.3 207.8,49.5 208.4,50.0 209.1,50.8 209.7,51.7 210.4,52.8 211.0,54.2 211.6,55.7 212.3,57.4 212.9,59.3 213.5,61.3 214.2,63.5 214.8,65.9 215.4,68.3 216.1,70.8 216.7,73.4 217.3,76.0 218.0,78.5 218.6,81.1 219.3,83.6 219.9,86.0 220.5,88.2 221.2,90.3 221.8,92.2 222.4,93.8 223.1,95.2 223.7,96.2 224.3,96.9 225.0,97.3 225.6,97.2 226.2,96.8 226.9,96.0 227.5,94.7 228.1,93.1 228.8,91.1 229.4,88.7 230.1,86.1 230.7,83.1 231.3,79.8 232.0,76.3 232.6,72.7 233.2,69.0 233.9,65.3 234.5,61.5 235.1,57.9 235.8,54.5 236.4,51.2 237.0,48.3 237.7,45.6 238.3,43.4 239.0,41.6 239.6,40.3 240.2,39.5 240.9,39.3 241.5,39.5 242.1,40.3 242.8,41.7 243.4,43.5 244.0,45.8 244.7,48.5 245.3,51.6 245.9,55.0 246.6,58.6 247.2,62.4 247.9,66.3 248.5,70.3 249.1,74.1 249.8,77.9 250.4,81.4 251.0,84.6 251.7,87.5 252.3,90.0 252.9,92.1 253.6,93.6 254.2,94.7 254.8,95.2 255.5,95.2 256.1,94.6 256.8,93.6 257.4,92.0 258.0,90.1 258.7,87.7 259.3,85.0 259.9,82.1 260.6,78.9 261.2,75.7 261.8,72.4 262.5,69.2 263.1,66.0 263.7,63.1 264.4,60.4 265.0,58.0 265.7,56.0 266.3,54.4 266.9,53.3 267.6,52.6 268.2,52.4 268.8,52.7 269.5,53.4 270.1,54.6 270.7,56.2 271.4,58.2 272.0,60.4 272.6,63.0 273.3,65.7 273.9,68.5 274.6,71.4 275.2,74.3 275.8,77.0 276.5,79.6 277.1,82.0 277.7,84.0 278.4,85.8 279.0,87.1 279.6,88.0 280.3,88.5 280.9,88.5 281.5,88.0 282.2,87.1 282.8,85.7 283.5,83.9 284.1,81.7 284.7,79.2 285.4,76.4 286.0,73.4 286.6,70.2 287.3,66.9 287.9,63.6 288.5,60.3 289.2,57.2 289.8,54.2 290.4,51.5 291.1,49.1 291.7,47.0 292.3,45.4 293.0,44.2 293.6,43.4 294.3,43.2 294.9,43.4 295.5,44.2 296.2,45.5 296.8,47.2 297.4,49.4 298.1,51.9 298.7,54.9 299.3,58.2 300.0,61.7 300.6,65.4 301.2,69.3 301.9,73.3 302.5,77.2 303.2,81.1 303.8,84.9 304.4,88.5 305.1,91.8 305.7,94.8 306.3,97.4 307.0,99.7 307.6,101.5 308.2,102.8 308.9,103.7 309.5,104.0 310.1,103.8 310.8,103.0 311.4,101.8 312.1,100.0 312.7,97.8 313.3,95.1 314.0,92.0 314.6,88.6 315.2,84.8 315.9,80.8 316.5,76.6 317.1,72.2 317.8,67.8 318.4,63.4 319.0,59.0 319.7,54.8 320.3,50.7 321.0,47.0 321.6,43.5 322.2,40.4 322.9,37.8 323.5,35.5 324.1,33.8 324.8,32.7 325.4,32.1 326.0,32.0 326.7,32.5 327.3,33.6 327.9,35.2 328.6,37.4 329.2,40.0 329.9,43.2 330.5,46.7 331.1,50.6 331.8,54.7 332.4,59.2 333.0,63.7 333.7,68.4 334.3,73.1 334.9,77.8 335.6,82.3 336.2,86.6 336.8,90.6 337.5,94.3 338.1,97.6 338.8,100.5 339.4,102.9 340.0,104.7 340.7,106.0 341.3,106.7 341.9,106.9 342.6,106.5 343.2,105.5 343.8,104.0 344.5,102.0 345.1,99.5 345.7,96.6 346.4,93.3 347.0,89.7 347.7,85.9 348.3,81.9 348.9,77.8 349.6,73.7 350.2,69.6 350.8,65.6 351.5,61.8 352.1,58.2 352.7,54.9 353.4,51.9 354.0,49.3 354.6,47.1 355.3,45.3 355.9,44.0 356.5,43.1 357.2,42.7 357.8,42.7 358.5,43.1 359.1,43.9 359.7,45.1 360.4,46.6 361.0,48.3 361.6,50.4 362.3,52.6 362.9,54.9 363.5,57.4 364.2,59.9 364.8,62.4 365.4,64.9 366.1,67.3 366.7,69.6 367.4,71.7 368.0,73.7 368.6,75.5 369.3,77.1 369.9,78.5 370.5,79.7 371.2,80.7 371.8,81.5 372.4,82.0 373.1,82.4 373.7,82.6 374.3,82.7 375.0,82.6 375.6,82.4 376.3,82.1 376.9,81.7 377.5,81.2 378.2,80.7 378.8,80.2 379.4,79.6 380.1,79.0 380.7,78.3 381.3,77.7 382.0,77.1 382.6,76.4 383.2,75.8 383.9,75.1 384.5,74.5 385.2,73.8 385.8,73.1 386.4,72.4 387.1,71.7 387.7,70.9 388.3,70.2 389.0,69.4 389.6,68.7 390.2,67.9 390.9,67.1 391.5,66.3 392.1,65.6 392.8,64.9 393.4,64.2 394.1,63.6 394.7,63.1 395.3,62.6 396.0,62.3 396.6,62.0 397.2,61.8 397.9,61.7 398.5,61.8 399.1,61.9 399.8,62.2 400.4,62.6 401.0,63.0 401.7,63.6 402.3,64.2 403.0,64.9 403.6,65.7 404.2,66.4 404.9,67.2 405.5,68.0 406.1,68.7 406.8,69.4 407.4,70.1 408.0,70.7 408.7,71.2 409.3,71.6 409.9,71.9 410.6,72.2 411.2,72.3 411.9,72.3 412.5,72.3 413.1,72.2 413.8,72.0 414.4,71.8 415.0,71.5 415.7,71.2 416.3,70.9 416.9,70.7 417.6,70.5 418.2,70.3 418.8,70.2 419.5,70.2 420.1,70.2 420.7,70.4 421.4,70.7 422.0,71.0 422.7,71.5 423.3,72.0 423.9,72.7 424.6,73.4 425.2,74.1 425.8,74.9 426.5,75.7 427.1,76.5 427.7,77.2 428.4,77.8 429.0,78.4 429.6,78.9 430.3,79.2 430.9,79.3 431.6,79.3 432.2,79.2 432.8,78.8 433.5,78.2 434.1,77.5 434.7,76.5 435.4,75.4 436.0,74.1 436.6,72.7 437.3,71.1 437.9,69.5 438.5,67.8 439.2,66.0 439.8,64.2 440.5,62.5 441.1,60.8 441.7,59.2 442.4,57.7 443.0,56.4 443.6,55.3 444.3,54.4 444.9,53.7 445.5,53.2 446.2,53.0 446.8,53.1 447.4,53.4 448.1,53.9 448.7,54.8 449.4,55.8 450.0,57.1 450.6,58.6 451.3,60.3 451.9,62.2 452.5,64.1 453.2,66.2 453.8,68.4 454.4,70.6 455.1,72.7 455.7,74.9 456.3,77.0 457.0,79.0 457.6,80.9 458.3,82.7 458.9,84.2 459.5,85.6 460.2,86.8 460.8,87.8 461.4,88.5 462.1,89.0 462.7,89.2 463.3,89.2 464.0,88.9 464.6,88.4 465.2,87.6 465.9,86.6 466.5,85.4 467.2,84.0 467.8,82.4 468.4,80.7 469.1,78.8 469.7,76.8 470.3,74.6 471.0,72.5 471.6,70.2 472.2,68.0 472.9,65.8 473.5,63.6 474.1,61.5 474.8,59.5 475.4,57.7 476.0,56.0 476.7,54.4 477.3,53.1 478.0,52.0 478.6,51.1 479.2,50.5 479.9,50.2 480.5,50.1 481.1,50.3 481.8,50.8 482.4,51.6 483.0,52.6 483.7,53.9 484.3,55.4 484.9,57.1 485.6,59.0 486.2,61.1 486.9,63.3 487.5,65.6 488.1,68.0 488.8,70.4 489.4,72.7 490.0,75.1 490.7,77.3 491.3,79.4 491.9,81.3 492.6,83.0 493.2,84.5 493.8,85.8 494.5,86.8 495.1,87.5 495.8,87.9 496.4,88.0 497.0,87.8 497.7,87.3 498.3,86.6 498.9,85.5 499.6,84.3 500.2,82.8 500.8,81.1 501.5,79.3 502.1,77.4 502.7,75.4 503.4,73.4 504.0,71.4 504.7,69.4 505.3,67.5 505.9,65.8 506.6,64.2 507.2,62.7 507.8,61.5 508.5,60.5 509.1,59.7 509.7,59.2 510.4,58.9 511.0,58.8 511.6,59.0 512.3,59.4 512.9,60.0 513.6,60.8 514.2,61.7 514.8,62.8 515.5,63.9 516.1,65.2 516.7,66.4 517.4,67.7 518.0,68.9 518.6,70.1 519.3,71.2 519.9,72.1 520.5,73.0 521.2,73.6 521.8,74.2 522.5,74.5 523.1,74.7 523.7,74.7 524.4,74.6 525.0,74.2 525.6,73.8 526.3,73.2 526.9,72.4 527.5,71.6 528.2,70.8 528.8,69.8 529.4,68.9 530.1,68.0 530.7,67.1 531.4,66.2 532.0,65.5 532.6,64.8 533.3,64.3 533.9,63.8 534.5,63.6 535.2,63.5 535.8,63.5 536.4,63.7 537.1,64.1 537.7,64.7 538.3,65.4 539.0,66.2 539.6,67.2 540.2,68.3 540.9,69.5 541.5,70.7 542.2,72.0 542.8,73.4 543.4,74.8 544.1,76.1 544.7,77.5 545.3,78.7 546.0,79.9 546.6,81.0 547.2,81.9 547.9,82.7 548.5,83.3 549.1,83.8 549.8,84.0 550.4,84.0 551.1,83.8 551.7,83.4 552.3,82.7 553.0,81.8 553.6,80.7 554.2,79.3 554.9,77.7 555.5,76.0 556.1,74.1 556.8,72.0 557.4,69.8 558.0,67.5 558.7,65.1 559.3,62.7 560.0,60.4 560.6,58.0 561.2,55.8 561.9,53.7 562.5,51.8 563.1,50.1 563.8,48.6 564.4,47.5 565.0,46.6 565.7,46.2 566.3,46.0 566.9,46.3 567.6,47.0 568.2,48.1 568.9,49.5 569.5,51.4 570.1,53.6 570.8,56.2 571.4,59.1 572.0,62.2 572.7,65.6 573.3,69.2 573.9,72.8 574.6,76.5 575.2,80.2 575.8,83.8 576.5,87.2 577.1,90.4 577.8,93.4 578.4,96.0 579.0,98.2 579.7,99.9 580.3,101.2 580.9,101.9 581.6,102.1 582.2,101.8 582.8,100.9 583.5,99.4 584.1,97.4 584.7,94.9 585.4,91.9 586.0,88.6 586.7,84.9 587.3,80.9 587.9,76.7 588.6,72.3 589.2,67.9 589.8,63.6 590.5,59.3 591.1,55.3 591.7,51.5 592.4,48.1 593.0,45.0 593.6,42.4 594.3,40.4 594.9,38.9 595.6,37.9 596.2,37.5 596.8,37.7 597.5,38.5 598.1,39.9 598.7,41.7 599.4,44.1 600.0,46.8"/><line class="ln" x1="40.0" y1="110" x2="40.0" y2="116"/><text class="m" x="40.0" y="128" text-anchor="middle">0 s</text><line class="ln" x1="320.0" y1="110" x2="320.0" y2="116"/><text class="m" x="320.0" y="128" text-anchor="middle">1 s</text><line class="ln" x1="600.0" y1="110" x2="600.0" y2="116"/><text class="m" x="600.0" y="128" text-anchor="middle">2 s</text><text class="b s" x="600" y="12" text-anchor="end">≈ 8 Hz</text></svg>
+ <p class="dcap">The ×100 head moves 700–1,300 Hz into 7–13 Hz, the alpha band; ×250 and ×500 do the same for 1.75–3.25 kHz and 3.5–6.5 kHz.</p>
+ <p class="dtake">There is no LFO module in the patch. The slowed-down sound is the LFO.</p>
+</div>
+
 <!-- Patch design: the patch -->
 <div class="card auto">
  <h2>The patch</h2>
@@ -217,6 +312,21 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bo
   </div>
  </div>
  <p class="end">It kept the sound. I kept the memory.</p>
+</div>
+
+<!-- Reflection and future work -->
+<div class="card auto">
+ <h2>Reflection and future work</h2>
+ <div class="body mot rf">
+  <p>Listener is a machine-listening patch. Onset detection with amplitude thresholds decides what counts as an event; only events are recorded, slowed down and played back. On Yihe Road it kept the cars; in Deji Plaza, a few seconds of piano. Neither matched what a person remembered there, but both were exactly what the thresholds were set to catch. Every threshold is a model of a listener, just as a perceptual codec like MP3 encodes a model of what the average ear will ignore.</p>
+  <p class="q">The patch's thresholds were set by its maker. Who set the maker's?</p>
+  <h3>Future work</h3>
+  <ul>
+   <li><b>Thresholds as attention.</b> Compare what the patch keeps with what people attend to in the same recordings, first with listening tests, later with EEG-based auditory attention decoding.</li>
+   <li><b>A listener for one person.</b> Let the thresholds adapt to an individual listener instead of being fixed by their maker.</li>
+   <li><b>Toward therapy.</b> Instruments that listen to people, including listeners whose attention is changing with age or illness.</li>
+  </ul>
+ </div>
 </div>
 
 <!-- Appendix -->

@@ -1,6 +1,7 @@
 /* Nav bar + theme colours only, copied from 00-settings.css and 03-components.css.
    Used by the Robin / Machine / Listener pages, whose own CSS handles the content. */
 @import "./00-settings.css?v=2";
+@import "./type.css?v=3";
 
 body{ padding-top: 2.5rem; }
 
