@@ -66,6 +66,8 @@ h1{font:600 clamp(34px,5vw,44px)/1.1 "Inconsolata",monospace;margin:0;padding-bo
 .bt2{align-content:center;gap:clamp(12px,2vw,20px)}
 .card .bt2 .lead{font-weight:700;margin:0}
 .big6{color:var(--sig)}
+.card .bt2 .btx{margin:0;max-width:72ch;color:var(--mute)}
+.card .bt2 .btx b.cm{color:var(--blue)}.card .bt2 .btx b.cs{color:var(--sig)}
 .lg2{display:flex;flex-wrap:wrap;gap:6px 22px}
 .card .lg2 span{font-size:clamp(13.75px,1.75vw,18.75px);font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .lg2 i{display:inline-block;width:16px;height:12px;border-radius:0 3px 3px 0}
@@ -327,11 +329,12 @@ i.m{background:var(--blue)}i.s{background:var(--sig)}
  <p class="dstats"><span><b>Qwen2.5-1.5B-Instruct</b></span><span><b>30,807</b> training · <b>1,621</b> validation</span><span><b>3</b> epochs · lr <b>2e-4</b></span><span>loss on the JSON answer only</span><span>~<b>5 min</b> on one RTX 4090</span></p>
 </div>
 
-<!-- Blind test -->
+<!-- Result -->
 <div class="card">
- <h2>Blind test</h2>
+ <h2>Result</h2>
  <div class="body bt2">
   <p class="lead">In <b class="big6">6 of 7</b> conversations, the music carried the meaning further away.</p>
+  <p class="btx">In each round, A types a sentence and rates its feeling as VAD; the model reads the sentence and the music is made from that reading; B hears only the music and rates it the same way. <b class="cm">Blue</b> is the distance in VAD space between A’s rating and the model’s reading. <b class="cs">Red</b> is the distance between the model’s reading and B’s rating of the music. Each bar averages one conversation; the longer the bar, the more was lost at that step. Three of the seven conversations are shown.</p>
   <div class="lg2"><span><i class="m"></i>After the model</span><span><i class="s"></i>After the music</span></div>
   <div class="grs"><div class="gr"><span>Conversation 1</span><div><p><i class="m" style="width:46.8%"></i></p><p><i class="s" style="width:94.0%"></i></p></div></div><div class="gr"><span>Conversation 2</span><div><p><i class="m" style="width:54.0%"></i></p><p><i class="s" style="width:77.8%"></i></p></div></div><div class="gr"><span>Conversation 3</span><div><p><i class="m" style="width:48.2%"></i></p><p><i class="s" style="width:66.2%"></i></p></div></div></div>
  </div>
